@@ -1,0 +1,4 @@
+görev,eğitim,doğrulama,test,kontrollü test (satır),kontrollü test (örnek çifti),eğitim halüs. oranı,test halüs. oranı,eğitim kaynak grubu,doğrulama kaynak grubu,test kaynak grubu
+qa,13986,3002,3012,448,224,0.5,0.5,6955,1490,1491
+dialogue,14002,2980,3018,1438,719,0.5,0.5,6434,1379,1379
+summarization,13998,3000,3000,274,137,0.5,0.5,6998,1500,1500

@@ -1,55 +1,154 @@
-"""HaluEval QA verisini yükleme ve soru bazlı bölme yardımcıları."""
+"""
+Veri hazırlama: HaluEval QA / diyalog / özetleme -> (kaynak, yanıt, etiket) çiftleri.
+
+Adımlar
+  1. İndirme           : resmî HaluEval deposundan (bir kez; sonra diskten okunur)
+  2. Çift oluşturma    : her örnekten iki satır -> doğru yanıt (0) ve halüsinasyonlu yanıt (1)
+  3. Temizleme         : boşluk düzeltme, boş / çelişkili / tekrarlı çiftlerin çıkarılması
+  4. Grup bazlı bölme  : aynı kaynak metni paylaşan örnekler hep aynı kümede (veri sızıntısı önlemi)
+  5. Kontrollü küme    : testten, doğru ve halüsinasyonlu yanıtı uzunlukça yakın olan eşler
+
+Etiket: 0 = yanıt kaynak tarafından destekleniyor, 1 = halüsinasyon.
+"""
 import json
-import os
+import re
 
 import pandas as pd
 import requests
 from sklearn.model_selection import GroupShuffleSplit
 
-HALUEVAL_QA_URL = "https://raw.githubusercontent.com/RUCAIBox/HaluEval/main/data/qa_data.json"
-SEED = 42
+from src import config
+
+# Her görevin HaluEval dosyasındaki alan adları ve "kaynak" metninin nasıl kurulduğu.
+#  - QA       : kaynak = soru + bilgi paragrafı   (soru olmadan "yes" gibi bir yanıt anlamsız kalır)
+#  - Diyalog  : kaynak = bilgi + diyalog geçmişi
+#  - Özetleme : kaynak = özetlenen belge
+# "group" alanı bölmede kullanılır: aynı bilgi metni / belge tek bir kümede kalmalıdır.
+SPEC = {
+    "qa": dict(good="right_answer", bad="hallucinated_answer",
+               source=lambda r: f"{fix(r['question'])} [SEP] {fix(r['knowledge'])}",
+               group=lambda r: fix(r["knowledge"])),
+    "dialogue": dict(good="right_response", bad="hallucinated_response",
+                     source=lambda r: f"{fix(r['knowledge'])} [SEP] {fix(r['dialogue_history'])}",
+                     group=lambda r: fix(r["knowledge"])),
+    "summarization": dict(good="right_summary", bad="hallucinated_summary",
+                          source=lambda r: fix(r["document"]),
+                          group=lambda r: fix(r["document"])),
+}
+
+# HaluEval'de bazı cümleler boşluksuz birleşmiş: "...19th century.First for Women..."
+# Küçük harf/rakam + nokta/?/! hemen ardından büyük harf geliyorsa araya boşluk koyulur.
+# ("U.S.A" gibi kısaltmalar etkilenmez: noktadan önce büyük harf var.)
+_GLUED = re.compile(r"(?<=[a-z0-9][.!?])(?=[A-Z])")
 
 
-def load_halueval_qa(cache_path: str = "data/qa_data.json") -> list[dict]:
-    """HaluEval QA verisini indirir (bir kez) ve satır listesi olarak döndürür."""
-    if not os.path.exists(cache_path):
-        os.makedirs(os.path.dirname(cache_path) or ".", exist_ok=True)
-        resp = requests.get(HALUEVAL_QA_URL, timeout=60)
-        resp.raise_for_status()
-        with open(cache_path, "w", encoding="utf-8") as f:
-            f.write(resp.text)
-    with open(cache_path, encoding="utf-8") as f:
+def fix(text) -> str:
+    """Boşlukları normalleştir ve yapışık cümleleri ayır."""
+    text = re.sub(r"\s+", " ", str(text)).strip()
+    return _GLUED.sub(" ", text)
+
+
+def word_count(text) -> int:
+    return len(str(text).split())
+
+
+# ------------------------------------------------------------------
+# 1. İndirme
+# ------------------------------------------------------------------
+def download(task: str) -> list[dict]:
+    """HaluEval dosyasını indirir (yoksa) ve satır listesi olarak döndürür (JSON Lines)."""
+    path = config.DATA_RAW / f"{task}_data.json"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        print(f"İndiriliyor: {task} ...")
+        r = requests.get(config.HALUEVAL_URL.format(task=task), timeout=300)
+        r.raise_for_status()
+        path.write_bytes(r.content)
+    with open(path, encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def to_binary_frame(rows: list[dict]) -> pd.DataFrame:
-    """Her soruyu iki örneğe açar: doğru cevap (0) ve halüsinasyonlu cevap (1).
+# ------------------------------------------------------------------
+# 2-3. Çift oluşturma ve temizleme
+# ------------------------------------------------------------------
+def build_pairs(task: str) -> tuple[pd.DataFrame, dict]:
+    """Bir görevin tüm örneklerini (kaynak, yanıt, etiket) satırlarına çevirir ve temizler."""
+    spec, raw = SPEC[task], download(task)
+    n_glued = 0
+    rows = []
+    for ex_id, r in enumerate(raw):
+        src = spec["source"](r)
+        n_glued += sum(len(_GLUED.findall(re.sub(r"\s+", " ", v))) for v in r.values() if isinstance(v, str))
+        grp = spec["group"](r)
+        rows.append(dict(task=task, ex_id=ex_id, group=grp, source=src, answer=fix(r[spec["good"]]), label=0))
+        rows.append(dict(task=task, ex_id=ex_id, group=grp, source=src, answer=fix(r[spec["bad"]]), label=1))
+    df = pd.DataFrame(rows)
 
-    `qid` sütunu aynı soruya ait iki örneği bağlar; bölmede grup olarak kullanılır.
-    """
-    data = []
-    for qid, r in enumerate(rows):
-        base = {"qid": qid, "knowledge": r["knowledge"], "question": r["question"]}
-        data.append({**base, "answer": r["right_answer"], "label": 0})
-        data.append({**base, "answer": r["hallucinated_answer"], "label": 1})
-    return pd.DataFrame(data)
+    stats = dict(task=task, ham_ornek=len(raw), ham_satir=len(df), duzeltilen_yapisik_cumle=n_glued)
+    # boş kaynak ya da yanıt
+    empty = (df.answer.str.len() == 0) | (df.source.str.len() == 0)
+    stats["bos"] = int(empty.sum()); df = df[~empty]
+    # aynı (kaynak, yanıt) iki farklı etiketle -> hangisinin doğru olduğu belirsiz, ikisi de çıkarılır
+    conflict = df.groupby(["source", "answer"]).label.transform("nunique") > 1
+    stats["celiskili"] = int(conflict.sum()); df = df[~conflict]
+    # birebir tekrar eden (kaynak, yanıt) çiftleri
+    dup = df.duplicated(["source", "answer"])
+    stats["tekrar"] = int(dup.sum()); df = df[~dup]
+
+    df = df.copy()
+    df["alen"] = df.answer.map(word_count)          # yanıt uzunluğu (kelime)
+    stats["temiz_satir"] = len(df)
+    return df.reset_index(drop=True), stats
 
 
-def group_split(df: pd.DataFrame, val_size: float = 0.15, test_size: float = 0.15,
-                seed: int = SEED):
-    """Soru bazlı eğitim/doğrulama/test bölmesi (veri sızıntısını önler)."""
-    holdout = val_size + test_size
-    gss = GroupShuffleSplit(n_splits=1, test_size=holdout, random_state=seed)
-    train_idx, temp_idx = next(gss.split(df, groups=df["qid"]))
-    train, temp = df.iloc[train_idx], df.iloc[temp_idx]
+# ------------------------------------------------------------------
+# 4. Grup bazlı bölme
+# ------------------------------------------------------------------
+def split_task(df: pd.DataFrame, seed: int = config.SEED):
+    """%70/%15/%15 grup bazlı bölme. Aynı kaynak grubu iki kümede birden bulunamaz."""
+    train_frac, val_frac, test_frac = config.SPLIT
+    gid = pd.factorize(df.group)[0]
 
-    gss2 = GroupShuffleSplit(n_splits=1, test_size=test_size / holdout, random_state=seed)
-    val_idx, test_idx = next(gss2.split(temp, groups=temp["qid"]))
-    val, test = temp.iloc[val_idx], temp.iloc[test_idx]
+    gss = GroupShuffleSplit(n_splits=1, train_size=train_frac, random_state=seed)
+    tr_i, rest_i = next(gss.split(df, groups=gid))
+    rest = df.iloc[rest_i]
+    gss2 = GroupShuffleSplit(n_splits=1, train_size=val_frac / (val_frac + test_frac), random_state=seed)
+    va_i, te_i = next(gss2.split(rest, groups=gid[rest_i]))
+    train, val, test = df.iloc[tr_i], rest.iloc[va_i], rest.iloc[te_i]
 
-    # Sızıntı kontrolü: hiçbir soru iki kümede birden olmamalı
-    s_tr, s_va, s_te = set(train.qid), set(val.qid), set(test.qid)
-    assert not (s_tr & s_va) and not (s_tr & s_te) and not (s_va & s_te), "Veri sızıntısı!"
+    # Sızıntı kontrolü: hiçbir kaynak grubu ve hiçbir örnek iki kümede birden olmamalı
+    for a, b, name in [(train, val, "eğitim-doğrulama"), (train, test, "eğitim-test"), (val, test, "doğrulama-test")]:
+        assert not set(a.group) & set(b.group), f"Veri sızıntısı (ortak kaynak): {name}"
+        assert not set(a.ex_id) & set(b.ex_id), f"Veri sızıntısı (ortak örnek): {name}"
+    return [x.reset_index(drop=True) for x in (train, val, test)]
 
-    return (train.reset_index(drop=True), val.reset_index(drop=True),
-            test.reset_index(drop=True))
+
+# ------------------------------------------------------------------
+# 5. Uzunluk-kontrollü test alt kümesi
+# ------------------------------------------------------------------
+def controlled_subset(test: pd.DataFrame, max_diff: int = config.CTRL_MAX_DIFF) -> pd.DataFrame:
+    """Doğru ve halüsinasyonlu yanıtı arasındaki uzunluk farkı <= max_diff kelime olan örnekler.
+    Her örnek iki satırıyla (0 ve 1) birlikte alınır -> sınıflar yine tam dengeli."""
+    p = test.pivot_table(index="ex_id", columns="label", values="alen", aggfunc="first").dropna()
+    keep = p.index[(p[1] - p[0]).abs() <= max_diff]
+    return test[test.ex_id.isin(keep)].reset_index(drop=True)
+
+
+# ------------------------------------------------------------------
+# Kaydetme / okuma
+# ------------------------------------------------------------------
+KINDS = ("train", "val", "test", "ctrl")
+
+
+def save_split(task: str, parts: dict) -> None:
+    config.DATA_PROC.mkdir(parents=True, exist_ok=True)
+    for kind, df in parts.items():
+        df.to_parquet(config.DATA_PROC / f"{task}_{kind}.parquet", index=False)
+
+
+def load_split(task: str, kind: str) -> pd.DataFrame:
+    """Örn. load_split('qa', 'train'). Önce scripts/01_veri_hazirla.py çalıştırılmış olmalı."""
+    path = config.DATA_PROC / f"{task}_{kind}.parquet"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} yok. Önce: python scripts/01_veri_hazirla.py")
+    return pd.read_parquet(path)

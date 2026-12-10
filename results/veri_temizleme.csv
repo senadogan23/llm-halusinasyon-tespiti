@@ -1,0 +1,4 @@
+task,ham_ornek,ham_satir,duzeltilen_yapisik_cumle,bos,celiskili,tekrar,temiz_satir
+qa,10000,20000,6446,0,0,0,20000
+dialogue,10000,20000,186,0,0,0,20000
+summarization,10000,20000,205,0,0,2,19998
