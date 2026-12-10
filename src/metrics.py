@@ -77,5 +77,6 @@ def mcnemar(model_a: str, model_b: str, eval_name: str) -> dict:
     ca, cb = a.pred.values == a.label.values, b.pred.values == b.label.values
     n_ab, n_ba = int((ca & ~cb).sum()), int((~ca & cb).sum())
     p = binomtest(min(n_ab, n_ba), n_ab + n_ba, 0.5).pvalue if n_ab + n_ba > 0 else 1.0
+    better = model_a if n_ab > n_ba else model_b if n_ba > n_ab else "eşit"
     return dict(eval=eval_name, A=model_a, B=model_b, A_dogru_B_yanlis=n_ab, A_yanlis_B_dogru=n_ba,
-                p=p, anlamli=p < 0.05)
+                daha_iyi=better, p=p, anlamli=p < 0.05)

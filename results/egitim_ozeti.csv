@@ -1,0 +1,3 @@
+tag,name,base_model,train_tasks,answer_only,seed,lr,max_len,batch,n_train,n_val,epochs_run,best_epoch,best_val_f1,minutes,peak_gpu_gb
+M5_qa,M5,microsoft/deberta-v3-base,qa,False,42,2e-05,256,16x2,13986,3002,3.0,2.0,0.9963296629963296,32.6,7.23
+M6_qa,M6,microsoft/deberta-v3-base,qa,True,42,2e-05,256,8x4,13986,3002,3.0,2.0,0.9783344617467841,12.4,3.62

@@ -50,7 +50,7 @@ WARMUP_RATIO = 0.10            # ilk %10 adımda öğrenme oranı 0'dan yükseli
 EPOCHS = 4                     # en fazla 4 epoch
 EARLY_STOP_PATIENCE = 1        # doğrulama F1 1 epoch iyileşmezse dur
 EFFECTIVE_BATCH = 32           # etkin batch = mikro batch x gradyan biriktirme
-MICRO_BATCH = {"qa": 16, "dialogue": 16, "summarization": 4}   # 8 GB GPU belleğine sığacak boyut
+MICRO_BATCH = {"qa": 8, "dialogue": 8, "summarization": 2}    # 8 GB GPU'da bellek taşmasın (etkin batch yine 32)
 FP16 = True                    # karma hassasiyet: daha az bellek, daha hızlı eğitim
 ANSWER_MAX_WORDS = 100         # çok uzun yanıtlar 100 kelimede kırpılır (kaynağa yer kalsın)
 
