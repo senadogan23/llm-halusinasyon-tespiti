@@ -88,6 +88,10 @@ def train_eval(name: str, model_name: str, train_tasks: list, eval_tasks: list, 
             and (save_as is None or (config.MODELS / save_as).exists()):
         print(f"[atlandı] {tag} daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)")
         return {}
+    f_sum = config.RESULTS / "egitim_ozeti.csv"
+    if not eval_tasks and f_sum.exists() and tag in set(pd.read_csv(f_sum).tag):
+        print(f"[atlandı] {tag} daha önce tamamlanmış (yalnız doğrulama deneyi)")
+        return {}
 
     set_seed(seed)
     gc.collect(); torch.cuda.empty_cache()

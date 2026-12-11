@@ -91,7 +91,7 @@ plt.tight_layout(); plt.savefig(config.FIGURES / "sekil2_model_karsilastirma.png
 # ------------------------------------------------------------------
 # 3. Karmaşıklık matrisleri (sinir ağı modelleri)
 # ------------------------------------------------------------------
-NN = [m for m in ["M2", "M3", "M4", "M5", "M5_mnli", "M6"] if m in models]
+NN = [m for m in ["M2", "M3", "M4", "M5_zeroshot", "M5", "M5_mnli", "M6"] if m in models]
 for task in tasks:
     ms = [m for m in NN if done(m, f"{task}_test")]
     if not ms:
@@ -129,7 +129,8 @@ for f in sorted(log_dir.glob("*.csv")) if log_dir.exists() else []:
     if "eval_f1" not in h:
         continue
     row = eg[eg.tag == tag]
-    accum = int(str(row.batch.iloc[0]).split("x")[1]) if len(row) else 1
+    b = str(row.batch.iloc[0]) if len(row) else ""
+    accum = int(b.split("x")[1]) if "x" in b else 1         # transformer günlükleri toplam kayıp yazar; BiLSTM/MLP ortalama
     tr = h.dropna(subset=["loss"]) if "loss" in h else pd.DataFrame()
     ev = h.dropna(subset=["eval_f1"])
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.6))
@@ -250,5 +251,45 @@ if pool:
     print(f"\n{len(sample)} hatalı örnek -> results/hata_analizi_100.csv")
     print(sample.hata_turu.value_counts().to_string())
     print(sample.otomatik_kategori.value_counts().to_string())
+
+# ------------------------------------------------------------------
+# 8. Ek deneyler (varsa)
+# ------------------------------------------------------------------
+all_res = pd.read_csv(RESULTS_CSV)
+
+# 8a. Görevler arası genelleme (G5): diyalogda görev içi M5 vs QA+özetleme ile eğitilen M5_cross
+if {"M5", "M5_cross"} <= set(all_res.model):
+    g = all_res[all_res.model.isin(["M5", "M5_cross"]) & all_res["eval"].isin(["dialogue_test", "dialogue_ctrl"])]
+    if g.model.nunique() == 2:
+        gt = g.pivot(index="model", columns="eval", values="f1").round(4)
+        gt.loc["F1 düşüşü (M5 - M5_cross)"] = gt.loc["M5"] - gt.loc["M5_cross"]
+        gt.to_csv(config.RESULTS / "tablo_genelleme.csv")
+        print("\n=== G5 Görevler arası genelleme (diyalog, eğitimde görülmedi) ===")
+        print(gt.to_string())
+
+# 8b. Tekrarlanabilirlik: M5 QA, farklı tohumlar
+seeds = all_res[all_res.model.str.match(r"^M5(@s\d+)?$") & all_res["eval"].str.startswith("qa_")]
+if seeds.model.nunique() > 1:
+    st = seeds.groupby("eval")[["acc", "precision", "recall", "f1", "roc_auc", "pr_auc"]].agg(["mean", "std"]).round(4)
+    st.to_csv(config.RESULTS / "tablo_tohum.csv")
+    print(f"\n=== M5 QA - {seeds.model.nunique()} tohum: ortalama ± std ===")
+    print(st.to_string())
+    print("Not: tohum 42 mikro batch 16x2, diğerleri 8x4 ile eğitildi (etkin batch hepsinde 32).")
+
+# 8c. Öğrenme oranı ablasyonu (yalnız doğrulama F1)
+if f_egitim.exists():
+    ab = pd.read_csv(f_egitim)
+    ab = ab[ab.tag.str.startswith("abl_lr")]
+    if len(ab):
+        ab = ab[["tag", "lr", "n_train", "epochs_run", "best_epoch", "best_val_f1", "minutes"]].sort_values("lr")
+        ab.to_csv(config.RESULTS / "tablo_ablasyon_lr.csv", index=False)
+        print("\n=== Öğrenme oranı ablasyonu (QA, 6.000 eğitim satırı, yalnız doğrulama) ===")
+        print(ab.to_string(index=False))
+
+# 8d. Türkçe deney
+f_tr = config.RESULTS / "turkce_sonuclar.csv"
+if f_tr.exists():
+    print("\n=== Türkçe girdi (makine çevirisi -> M5) vs orijinal İngilizce ===")
+    print(pd.read_csv(f_tr).to_string(index=False))
 
 print("\nGrafikler:", ", ".join(sorted(p.name for p in config.FIGURES.glob("*.png"))))

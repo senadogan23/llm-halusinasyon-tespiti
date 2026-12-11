@@ -88,6 +88,29 @@ def build_source(task: str, question: str, knowledge: str) -> str:
 
 
 # ------------------------------------------------------------------
+# Türkçe girdi: TR -> EN makine çevirisi (Helsinki-NLP/opus-mt-tc-big-tr-en)
+# Model İngilizce HaluEval ile eğitildiği için Türkçe metin önce İngilizceye çevrilir.
+# Çeviri modeli ilk kez scripts/08_turkce.py çalıştırıldığında indirilir.
+# ------------------------------------------------------------------
+_translator = None
+
+
+def to_english(*texts):
+    global _translator
+    if _translator is None:
+        from src.translate import TR_EN, Translator
+        _translator = Translator(TR_EN, device=DEVICE)
+    return _translator(list(texts))
+
+
+def translation_card(q, k, a) -> str:
+    rows = "".join(f'<div class="tr-line"><span class="pill">{lab}</span> {esc(t)}</div>'
+                   for lab, t in [("Soru", q), ("Kaynak", k), ("Yanıt", a)] if t)
+    return (f'<details class="card trans"><summary>🌐 Türkçe girdi İngilizceye çevrildi — modele verilen metni görmek için tıklayın</summary>'
+            f'{rows}</details>')
+
+
+# ------------------------------------------------------------------
 # Görsel parçalar (HTML)
 # ------------------------------------------------------------------
 def esc(s) -> str:
@@ -148,29 +171,43 @@ def header_html(names) -> str:
 # ------------------------------------------------------------------
 # Sekme 1: tespit
 # ------------------------------------------------------------------
-def detect(model_name, question, knowledge, answer):
+def detect(model_name, question, knowledge, answer, turkish=False):
     if not model_name:
         return empty_card("Kayıtlı model bulunamadı. Önce: <code>python scripts/03_transformer.py M5 qa --save</code>"), None
     if not knowledge.strip() or not answer.strip():
         return empty_card("Kaynak metin ve yanıt boş olamaz."), None
+    extra = ""
+    if turkish:
+        try:
+            question, knowledge, answer = to_english(question, knowledge, answer)
+        except Exception as e:
+            return empty_card(f"Çeviri modeli yüklenemedi ({esc(e)}). Önce internet açıkken <code>python scripts/08_turkce.py</code> çalıştırılmalı."), None
+        extra = translation_card(question, knowledge, answer)
     info = get_model(model_name)[2]
     task = info["train_tasks"][0]
     src = build_source(task, question, knowledge)
     p = hallucination_prob(model_name, src, answer)
     sents = [s for s in re.split(r"(?<=[.!?])\s+", fix(answer)) if s]
     highlighted = [(s + " ", risk(hallucination_prob(model_name, src, s))) for s in sents]
-    return verdict_card(p, model_name), highlighted
+    return verdict_card(p, model_name) + extra, highlighted
 
 
 # ------------------------------------------------------------------
 # Sekme 2: kısayol karşılaştırması (M5 kaynağı görür, M6 görmez)
 # ------------------------------------------------------------------
-def compare(task, question, knowledge, answer):
+def compare(task, question, knowledge, answer, turkish=False):
     m5, m6 = f"M5_{task}", f"M6_{task}"
     models = available_models()
     if m5 not in models or m6 not in models:
         return empty_card(f"Bu karşılaştırma için hem <code>{m5}</code> hem <code>{m6}</code> kayıtlı olmalı.<br>"
                           f"<code>python scripts/03_transformer.py M6 {task} --save</code>")
+    extra = ""
+    if turkish:
+        try:
+            question, knowledge, answer = to_english(question, knowledge, answer)
+        except Exception as e:
+            return empty_card(f"Çeviri modeli yüklenemedi ({esc(e)}). Önce internet açıkken <code>python scripts/08_turkce.py</code> çalıştırılmalı.")
+        extra = translation_card(question, knowledge, answer)
     src = build_source(task, question, knowledge)
     cards = ""
     for name, sees, desc in [(m5, "kaynak + yanıt", "Çapraz kodlayıcı"), (m6, "yalnız yanıt", "Yalnız-yanıt ablasyonu")]:
@@ -183,7 +220,7 @@ def compare(task, question, knowledge, answer):
                   f'<div class="cmp-lab">{"Halüsinasyon" if bad else "Tutarlı"}</div>{bar(p)}</div>')
     return (f'<div class="cmp-grid">{cards}</div>'
             f'<div class="tip">💡 <b>Deneyin:</b> Kaynak metindeki bir yılı ya da ismi değiştirip tekrar karşılaştırın. '
-            f'M6 kaynağı hiç görmediği için kararı değişmez; M5 ise kaynağa bakarak karar verir.</div>')
+            f'M6 kaynağı hiç görmediği için kararı değişmez; M5 ise kaynağa bakarak karar verir.</div>' + extra)
 
 
 # ------------------------------------------------------------------
@@ -325,6 +362,8 @@ footer { display: none !important; }
          background: linear-gradient(135deg, #4f46e5, #7c3aed); }
 .tr-ans { font-weight: 700; margin-bottom: 4px; }
 .tr-exp { font-size: .86rem; color: var(--body-text-color-subdued); line-height: 1.45; }
+.trans { margin-top: 12px; padding: 12px 16px; } .trans summary { cursor: pointer; font-weight: 700; }
+.tr-line { margin-top: 8px; font-size: .9rem; line-height: 1.5; }
 .tr-note { margin-top: 12px; font-size: .8rem; color: var(--body-text-color-subdued); }
 """
 
@@ -338,6 +377,14 @@ EXAMPLES = [[EX_Q, EX_K, "First for Women was started first."],
             [EX_Q, EX_K, "Arthur's Magazine"],
             [EX_Q, EX_K, "Arthur's Magazine was started first, in 1844."],
             [EX_Q, EX_K, "Arthur's Magazine was started first, in 1902."]]
+
+Q_TR = "Hangi dergi önce yayımlanmaya başladı: Arthur's Magazine mi, First for Women mı?"
+K_TR = ("Arthur's Magazine (1844–1846), 19. yüzyılda Philadelphia'da yayımlanan bir Amerikan edebiyat dergisiydi. "
+        "First for Women, Bauer Media Group tarafından ABD'de yayımlanan bir kadın dergisidir. 1989'da yayımlanmaya başladı.")
+EXAMPLES_TR_INPUT = [[Q_TR, K_TR, "Önce First for Women yayımlandı.", True],
+                     [Q_TR, K_TR, "Arthur's Magazine", True],
+                     [Q_TR, K_TR, "Arthur's Magazine önce yayımlandı, 1844'te.", True],
+                     [Q_TR, K_TR, "Arthur's Magazine önce yayımlandı, 1902'de.", True]]
 
 # Hazır örneklerin Türkçe açıklaması (model İngilizce veriyle eğitildiği için girdiler İngilizce kalır)
 EXAMPLES_TR = [
@@ -360,8 +407,9 @@ def examples_tr_html() -> str:
         f'<div class="tr-card {cls}"><div class="tr-no">{i}</div><div><div class="tr-ans">“{esc(ans)}”</div>'
         f'<div class="tr-exp"><b>{"✓ Doğru etiket: tutarlı" if cls == "good" else "✗ Doğru etiket: halüsinasyon"}</b> — {esc(exp)}</div></div></div>'
         for i, (ans, cls, exp) in enumerate(EXAMPLES_TR, 1))
-    note = ('<div class="tr-note">Not: Model İngilizce HaluEval verisiyle eğitilen İngilizce bir model (DeBERTa-v3) olduğu için '
-            'girdiler İngilizce verilir; açıklamalar anlaşılırlık için Türkçedir.</div>')
+    note = ('<div class="tr-note">Not: Model İngilizce HaluEval verisiyle eğitilmiş İngilizce bir modeldir (DeBERTa-v3). '
+            '“Girdiler Türkçe” seçeneği, Türkçe metni önce makine çevirisiyle (OPUS-MT) İngilizceye çevirip modele verir; '
+            'bu yolun başarısı results/turkce_sonuclar.csv dosyasında ölçülmüştür.</div>')
     return head + cards + "</div>" + note + "</div>"
 
 
@@ -379,15 +427,17 @@ def build_ui():
                     q = gr.Textbox(label="Soru (QA) / diyalog geçmişi — isteğe bağlı", value=EX_Q)
                     k = gr.Textbox(label="Kaynak metin", lines=7, value=EX_K)
                     a = gr.Textbox(label="Kontrol edilecek model yanıtı", lines=3, value="First for Women was started first.")
+                    tr_cb = gr.Checkbox(value=False, label="🇹🇷 Girdiler Türkçe — önce İngilizceye çevir (deneysel)")
                     btn = gr.Button("Kontrol et", variant="primary", size="lg")
                 with gr.Column(scale=4):
                     out_card = gr.HTML(empty_card("Sonuç burada görünecek. Soldaki alanları doldurup <b>Kontrol et</b>'e basın."))
                     out_hl = gr.HighlightedText(label="Cümle bazlı skor (sezgisel, ayrıca doğrulanmamış)",
                                                 color_map={"Yüksek risk": "#fb7185", "Orta": "#fbbf24", "Düşük": "#34d399"},
                                                 show_legend=True)
-            gr.Examples(EXAMPLES, inputs=[q, k, a], label="Hazır örnekler — tıklayın, sonra Kontrol et")
+            gr.Examples([e + [False] for e in EXAMPLES], inputs=[q, k, a, tr_cb], label="Hazır örnekler (İngilizce) — tıklayın, sonra Kontrol et")
+            gr.Examples(EXAMPLES_TR_INPUT, inputs=[q, k, a, tr_cb], label="🇹🇷 Türkçe girdi örnekleri — çeviri ile")
             gr.HTML(examples_tr_html())
-            btn.click(detect, [model_dd, q, k, a], [out_card, out_hl])
+            btn.click(detect, [model_dd, q, k, a, tr_cb], [out_card, out_hl])
 
         with gr.Tab("⚖️ Kısayol karşılaştırması"):
             gr.HTML('<p class="section-note">Aynı girdi iki modele verilir. <b>M5</b> kaynak ile yanıtı birlikte okur; '
@@ -399,6 +449,7 @@ def build_ui():
                     q2 = gr.Textbox(label="Soru / diyalog geçmişi (isteğe bağlı)", value=EX_Q)
                     k2 = gr.Textbox(label="Kaynak metin", lines=7, value=EX_K)
                     a2 = gr.Textbox(label="Model yanıtı", lines=2, value="Arthur's Magazine")
+                    tr_cb2 = gr.Checkbox(value=False, label="🇹🇷 Girdiler Türkçe — önce İngilizceye çevir (deneysel)")
                     btn2 = gr.Button("Karşılaştır", variant="primary", size="lg")
                 with gr.Column(scale=5):
                     out2 = gr.HTML(empty_card("Karşılaştırma burada görünecek."))
@@ -408,7 +459,7 @@ def build_ui():
                     've tekrar basın.<br>'
                     '<b>Beklenen:</b> Kaynağı okuyan <b>M5</b> kararını değiştirir; kaynağı hiç görmeyen <b>M6</b> aynı kalır. '
                     'Bu, M5\'in kararını uzunluk gibi yüzeysel ipuçlarına değil kaynağa dayandırdığını gösterir.</div></div>')
-            btn2.click(compare, [task_dd, q2, k2, a2], out2)
+            btn2.click(compare, [task_dd, q2, k2, a2, tr_cb2], out2)
 
         with gr.Tab("🧪 Test kümesinden örnek"):
             gr.HTML('<p class="section-note">Eğitimde <b>hiç görülmemiş</b> gerçek HaluEval test örnekleri üzerinde canlı '
