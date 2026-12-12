@@ -1,85 +1,163 @@
-<p align="left">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=2EA44F&lines=Hi+there%2C+I'm+Sena+Do%C4%9Fan!+%F0%9F%91%8B;AI+%26+Machine+Learning+%7C+Software+Engineering;Building+AI-powered+web+%26+mobile+apps" alt="Typing Effect" />
-  </a>
-</p>
+# Büyük Dil Modellerinde Yanlış Bilgi Üretiminin Otomatik Tespiti
 
-I'm a **4th-year Software Engineering student at Fırat University**, focused on bringing machine learning into real products, from training models to shipping them inside web and mobile apps.
+**YMÜ425 – Uygulamalı Sinir Ağları · Fırat Üniversitesi Yazılım Mühendisliği · 2026–2027 Güz · Grup 9**
 
-- 🤖 **AI & Machine Learning:** neural networks, computer vision and LLM-powered applications
-- 📱 **Mobile Development:** cross-platform apps with Flutter & Dart
-- 🛡️ **Security:** container security and secure coding practices
-- 👩‍💻 **Community:** bootcamps, hackathons and volunteering
+| Öğrenci | Numara |
+|---|---|
+| Hüsna Nur Ulu | 230290023 |
+| Sena Doğan | 230290024 |
+| Sukeyna Söğütçü | 220290056 |
 
 ---
 
-### 🚀 Featured Projects
+## Problem
 
-| Project | What it does | Tech |
-|---|---|---|
-| **[Neural Network from Scratch](https://github.com/senadogan23/neural-network-from-scratch)** | Handwritten digit recognition with a neural network written in pure NumPy, 98.3% test accuracy, works on photos of your own handwriting | Python · NumPy |
-| **[Agentic Notes](https://github.com/senadogan23/agentic-notes)** | AI study agent with session memory: document analysis, summaries and active-recall question generation | Python · Streamlit · Groq · Llama 3.3 |
-| **[HepataVision AI](https://github.com/senadogan23/HepataVision-AI)** | Liver disease prediction from blood test results, comparing 6 ML models with ROC/AUC and feature-importance analysis (team project) | Python · scikit-learn · XGBoost |
-| **[Docker Security Sandbox](https://github.com/senadogan23/docker-container-security-sandbox)** | DevSecOps lab showing common Docker container vulnerabilities and how to fix them | Docker · Python |
+Büyük dil modelleri (LLM), kendilerine verilen kaynak metinde **bulunmayan** ya da kaynakla **çelişen** bilgileri akıcı ve kendinden emin bir dille üretebilir. Bu duruma **halüsinasyon** denir.
 
----
+Bu projede bir kaynak metin ve bir LLM yanıtı verildiğinde, yanıtın kaynak tarafından desteklenip desteklenmediğini otomatik olarak sınıflandıran sinir ağı modelleri geliştirdik.
 
-### 🛠️ Tech Stack
+- **Girdi:** `(kaynak, yanıt)`. Kaynak; soru-cevapta soru + bilgi metni, diyalogda bilgi + konuşma geçmişi, özetlemede belgedir.
+- **Çıktı:** `0 = tutarlı (destekleniyor)`, `1 = halüsinasyon`
 
-**AI / Data**
-<p align="left">
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
-<img src="https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white" alt="Keras" />
-<img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
-<img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
-</p>
+## Araştırma sorusu
 
-**Mobile**
-<p align="left">
-<img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart" />
-<img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black" alt="Firebase" />
-</p>
+HaluEval'de halüsinasyonlu yanıtlar doğru yanıtlardan belirgin şekilde **daha uzun**: soru-cevapta ortalama 11,0 kelimeye karşı 2,2 kelime, çiftlerin %95,8'inde halüsinasyonlu yanıt daha uzun. Yalnızca uzunluğa bakan bir eşik bile F1 = 0,95 alıyor.
 
-**Web & Other**
-<p align="left">
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-<img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
-<img src="https://img.shields.io/badge/SQL-CC292B?style=flat-square&logo=sqlite&logoColor=white" alt="SQL" />
-<img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
-<img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-<img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=c%2B%2B&logoColor=white" alt="C++" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-</p>
+> **Modeller kaynak–yanıt tutarlılığını gerçekten mi öğreniyor, yoksa uzunluk ve üslup gibi yüzeysel ipuçlarına mı (kısayol öğrenme) dayanıyor?**
 
----
+Bunu ayırt etmek için:
 
-### 📚 Currently Exploring
+1. Kaynağı **hiç görmeyen** modelleri bilerek deneye kattık (M0, M1a, M6).
+2. Doğru ve halüsinasyonlu yanıtın uzunluk farkının en fazla 3 kelime olduğu bir **uzunluk-kontrollü test kümesi** kurduk.
+3. Model farklarını **McNemar testi** ile istatistiksel olarak sınadık.
 
-<p>
-  <img src="https://img.shields.io/badge/AI%20Agents-10A37F?style=flat-square&logo=openai&logoColor=white" />
-  <img src="https://img.shields.io/badge/LLMs-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" />
-  <img src="https://img.shields.io/badge/Computer%20Vision-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
-  <img src="https://img.shields.io/badge/Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white" />
-</p>
+## Veri
 
----
+[HaluEval](https://github.com/RUCAIBox/HaluEval): soru-cevap (QA), diyalog ve özetleme alt kümeleri. Her örnekten bir doğru, bir halüsinasyonlu yanıt alınarak 59.998 `(kaynak, yanıt, etiket)` satırı oluşturuldu.
 
-### 🔥 GitHub Streak
+| | QA | Diyalog | Özetleme |
+|---|---|---|---|
+| Eğitim / doğrulama / test (satır) | 13.986 / 3.002 / 3.012 | 14.002 / 2.980 / 3.018 | 13.998 / 3.000 / 3.000 |
+| Uzunluk-kontrollü test | 448 satır (224 çift) | 1.438 satır (719 çift) | 274 satır (137 çift) |
 
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=senadogan23&theme=tokyonight&hide_border=true" />
-</p>
+- **Bölme:** Kaynak metne göre `GroupShuffleSplit` ile %70 / %15 / %15, tohum 42. Aynı kaynak iki farklı kümeye düşmez (veri sızıntısı önlemi, kodda `assert` ile kontrol edilir).
+- Özetleme eğitimi, hesaplama süresi nedeniyle 4.000 satırlık bir alt kümeyle yapıldı.
 
----
+## Modeller
 
-### 📫 Let's Connect
+| Kod | Model | Kaynağı görüyor mu? | Amaç |
+|---|---|---|---|
+| M0 | Yanıt uzunluğu eşiği | Hayır | Kısayolun ne kadar ileri gittiğini ölçmek |
+| M1a | TF-IDF + Lojistik Regresyon, yalnız yanıt | Hayır | Kelime ve üslup ipuçları |
+| M1b | TF-IDF + Lojistik Regresyon, kaynak + yanıt | Evet | Klasik yöntemle kaynak kullanımı |
+| M2 | BiLSTM (sıfırdan, ortak gömme) | Evet | Klasik sinir ağı |
+| M3 | SBERT çift kodlayıcı (all-MiniLM-L6-v2, donuk) + MLP | Evet | Ayrı ayrı kodlama |
+| M4 | BERT-base çapraz kodlayıcı | Evet | Karşılaştırma |
+| **M5** | **DeBERTa-v3-base çapraz kodlayıcı** | **Evet** | **Ana model** |
+| M5-MNLI | MNLI üzerinde eğitilmiş DeBERTa'dan başlatılan M5 | Evet | Ön eğitimin etkisi |
+| Sıfır-atış | MNLI DeBERTa, ince ayarsız | Evet | Hazır NLI yeterli mi? |
+| M6 | DeBERTa-v3-base, yalnız yanıt | Hayır | Kaynağın katkısı (ablasyon) |
 
-<p align="left">
-<a href="https://www.linkedin.com/in/senadogan23/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="mailto:drsenadogan@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
-</p>
+**Eğitim (Transformer'lar):** AdamW, öğrenme oranı 2e-5, ağırlık azaltma 0,01, %10 ısınma + doğrusal azalma, etkin batch 32 (gradient accumulation), en fazla 4 epoch, doğrulama F1'e göre erken durdurma (sabır 1), fp16, en fazla 256 belirteç (özetlemede 512).
+
+**Metrikler:** Accuracy, Precision, Recall, F1 (pozitif sınıf = halüsinasyon), ROC-AUC, PR-AUC, karmaşıklık matrisi; model karşılaştırmaları için kesin binom McNemar testi.
+
+## Sonuçlar
+
+F1, test kümesi. *Genel* = tüm test, *kontrollü* = uzunluk-kontrollü test.
+
+| Model | QA genel | QA kontrollü | Diyalog genel | Diyalog kontrollü | Özetleme genel | Özetleme kontrollü |
+|---|---|---|---|---|---|---|
+| M0 Uzunluk eşiği | 0,950 | 0,727 | 0,602 | 0,376 | 0,703 | 0,364 |
+| M1a TF-IDF (yalnız yanıt) | 0,927 | 0,725 | 0,802 | 0,693 | 0,890 | 0,826 |
+| M1b TF-IDF (kaynak + yanıt) | 0,649 | 0,601 | 0,688 | 0,550 | 0,614 | 0,560 |
+| M2 BiLSTM | 0,940 | 0,836 | 0,819 | 0,729 | 0,944 | 0,930 |
+| M3 SBERT çift kodlayıcı | 0,962 | 0,817 | 0,754 | 0,658 | 0,813 | 0,770 |
+| Sıfır-atış MNLI | 0,644 | 0,659 | 0,694 | 0,693 | 0,680 | 0,687 |
+| M4 BERT | 0,992 | 0,966 | – | – | – | – |
+| M6 DeBERTa (yalnız yanıt) | 0,981 | 0,889 | 0,854 | 0,758 | 0,969 | 0,960 |
+| M5-MNLI | 0,997 | 0,982 | – | – | – | – |
+| **M5 DeBERTa (ana model)** | **0,995** | **0,975** | **0,893** | **0,829** | **0,970** | **0,959** |
+
+![Model karşılaştırması](results/figures/sekil2_model_karsilastirma.png)
+
+**Ek deneyler**
+
+| Deney | Sonuç |
+|---|---|
+| 3 tohum (42, 43, 44), M5 QA | Genel F1 0,996 ± 0,0004 · kontrollü F1 0,980 ± 0,005 |
+| Öğrenme oranı (QA, 6.000 satır, doğrulama F1) | 1e-5: 0,9923 · **2e-5: 0,9943** · 3e-5: 0,9923 |
+| Görevler arası genelleme (QA + özetleme ile eğitim → diyalog testi) | Kontrollü F1 0,666 (görev içi M5: 0,829) |
+| Türkçe girdi (EN→TR makine çevirisi → TR→EN → M5, QA) | Genel F1 0,998 → 0,926 · kontrollü F1 0,975 → 0,927 |
+
+**Bulgular**
+
+1. **Kısayol gerçek.** Uzunluk eşiği QA genel testinde 0,950 alırken kontrollü testte 0,727'ye, diyalog ve özetlemede 0,36–0,38'e düşüyor.
+2. **Kaynağı okumak QA'da ve diyalogda fark yaratıyor.** Kontrollü testte M5, M6'dan +8,6 (QA) ve +7,0 (diyalog) puan iyi. McNemar: QA 35'e 1, p = 1,1·10⁻⁹; diyalog 149'a 64, p = 5,5·10⁻⁹.
+3. **Özetlemede kaynağın ölçülebilir bir katkısı yok** (M5 0,959, M6 0,960, p = 1,0). Halüsinasyonlu özetler kaynağa bakmadan da ayırt edilebilecek izler taşıyor. Ayrıca uzun belgeler 512 belirteçte kesiliyor.
+4. **Göreve özel ince ayar şart.** Hazır MNLI modeli eğitilmeden F1 0,64–0,69 alıyor.
+5. **Ana model, kontrollü QA'da uzunluk eşiğinden +24,8 puan iyi** (McNemar 96'ya 2, p = 3,1·10⁻²⁶).
+
+## Sınırlılıklar
+
+- Halüsinasyonlar tek bir LLM'ye (ChatGPT) üretilmiş ve yapay; gerçek kullanımdaki hatalara birebir benzemeyebilir.
+- Uzunluk-kontrollü kümeler küçük (özellikle özetlemede 137 çift).
+- Uzun özetleme belgeleri 512 belirtece kesiliyor.
+- Türkçe deney makine çevirisine dayanıyor, insan tarafından doğrulanmış bir Türkçe veri seti değil.
+- Model yanıt düzeyinde karar veriyor; halüsinasyonun yanıtın neresinde olduğunu göstermiyor.
+
+## Klasör yapısı
+
+```
+├── src/
+│   ├── config.py          # tüm ayarlar (yollar, tohum, modeller, hiperparametreler)
+│   ├── data.py            # indirme, çift oluşturma, temizlik, kaynak bazlı bölme, kontrollü küme
+│   ├── metrics.py         # metrikler, sonuç kaydı, McNemar testi
+│   ├── transformer.py     # BERT / DeBERTa eğitimi ve değerlendirmesi
+│   ├── nn_models.py       # BiLSTM (M2) ve SBERT + MLP (M3)
+│   └── translate.py       # İngilizce ↔ Türkçe makine çevirisi (OPUS-MT)
+├── scripts/
+│   ├── 01_veri_hazirla.py
+│   ├── 02_baseline.py
+│   ├── 03_transformer.py          # örn. python scripts/03_transformer.py M5 qa
+│   ├── 04_analiz.py               # tablolar, şekiller, McNemar, hata analizi
+│   ├── 05_bilstm_biencoder.py
+│   ├── 06_sifir_atis.py
+│   ├── 07_genelleme_ablasyon.py
+│   ├── 08_turkce.py
+│   └── 99_tum_deneyler.py         # kalan deneyleri sırayla çalıştırır
+├── app/demo.py            # Gradio demo
+├── results/               # tablolar, tahminler, eğitim günlükleri, şekiller
+├── notebooks/             # ilk veri inceleme defteri
+├── docs/                  # literatür notları
+├── data/                  # (git'e eklenmez) script'ler indirir
+└── models/                # (git'e eklenmez) eğitilmiş modeller
+```
+
+## Kurulum ve çalıştırma
+
+Python 3.12 ve NVIDIA GPU (en az 8 GB) önerilir.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+
+python scripts/01_veri_hazirla.py      # veri (~1 dk)
+python scripts/02_baseline.py          # M0, M1a, M1b (~1 dk, GPU gerekmez)
+python scripts/03_transformer.py M5 qa --save   # ana model, QA (~30 dk)
+python scripts/99_tum_deneyler.py      # diğer tüm deneyler (~7 saat)
+python scripts/04_analiz.py            # tablolar ve şekiller
+```
+
+## Demo
+
+```bash
+python app/demo.py
+```
+
+Tarayıcıda `http://127.0.0.1:7860` açılır. Türkçe arayüzde kaynak ve yanıt girilir; model halüsinasyon olasılığını, karar kartını ve kaynakla örtüşmeyen cümleleri gösterir. Ana model ile yalnız-yanıt modeli aynı örnek üzerinde karşılaştırılabilir. Türkçe girdi seçeneği metni önce İngilizceye çevirir (deneysel). Demo, `models/` klasöründe kayıtlı modellere ihtiyaç duyar.
+
+## Kaynaklar
+
+Ayrıntılı literatür notları: [`docs/literatur.md`](docs/literatur.md). Temel kaynaklar: Li ve ark. (2023) HaluEval; He ve ark. (2021, 2023) DeBERTa / DeBERTaV3; Devlin ve ark. (2019) BERT; Reimers ve Gurevych (2019) Sentence-BERT; Gururangan ve ark. (2018) Annotation Artifacts; Kryściński ve ark. (2020) FactCC; Laban ve ark. (2022) SummaC; Honovich ve ark. (2022) TRUE; Williams ve ark. (2018) MultiNLI.
