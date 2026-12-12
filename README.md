@@ -1,86 +1,85 @@
-# Büyük Dil Modellerinde Yanlış Bilgi Üretiminin Otomatik Tespiti
+<p align="left">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=3000&pause=1000&color=2EA44F&lines=Hi+there%2C+I'm+Sena+Do%C4%9Fan!+%F0%9F%91%8B;AI+%26+Machine+Learning+%7C+Software+Engineering;Building+AI-powered+web+%26+mobile+apps" alt="Typing Effect" />
+  </a>
+</p>
 
-**YMÜ425 – Uygulamalı Sinir Ağları · Fırat Üniversitesi Yazılım Mühendisliği · 2026–2027 Güz**
+I'm a **4th-year Software Engineering student at Fırat University**, focused on bringing machine learning into real products, from training models to shipping them inside web and mobile apps.
 
-| Öğrenci | Numara |
-|---|---|
-| Hüsna Nur Ulu | 230290023 |
-| Sena Doğan | 230290024 |
-| Sukeyna Söğütçü | 220290056 |
+- 🤖 **AI & Machine Learning:** neural networks, computer vision and LLM-powered applications
+- 📱 **Mobile Development:** cross-platform apps with Flutter & Dart
+- 🛡️ **Security:** container security and secure coding practices
+- 👩‍💻 **Community:** bootcamps, hackathons and volunteering
 
 ---
 
-## Problem
+### 🚀 Featured Projects
 
-Büyük dil modelleri (LLM), kendilerine verilen kaynak metinde **bulunmayan** bilgileri de akıcı ve kendinden emin bir dille üretebilir. Bu duruma **halüsinasyon** denir.
+| Project | What it does | Tech |
+|---|---|---|
+| **[Neural Network from Scratch](https://github.com/senadogan23/neural-network-from-scratch)** | Handwritten digit recognition with a neural network written in pure NumPy, 98.3% test accuracy, works on photos of your own handwriting | Python · NumPy |
+| **[Agentic Notes](https://github.com/senadogan23/agentic-notes)** | AI study agent with session memory: document analysis, summaries and active-recall question generation | Python · Streamlit · Groq · Llama 3.3 |
+| **[HepataVision AI](https://github.com/senadogan23/HepataVision-AI)** | Liver disease prediction from blood test results, comparing 6 ML models with ROC/AUC and feature-importance analysis (team project) | Python · scikit-learn · XGBoost |
+| **[Docker Security Sandbox](https://github.com/senadogan23/docker-container-security-sandbox)** | DevSecOps lab showing common Docker container vulnerabilities and how to fix them | Docker · Python |
 
-Bu projede şu soruya cevap veren bir sinir ağı sistemi geliştiriyoruz:
+---
 
-> Bir kaynak metin, bir soru ve bir LLM cevabı verildiğinde, **cevap kaynak tarafından destekleniyor mu, yoksa uydurma mı?**
+### 🛠️ Tech Stack
 
-- **Girdi:** `(kaynak metin, soru, cevap)`
-- **Çıktı:** `0 = destekleniyor`, `1 = halüsinasyon` (ikili sınıflandırma)
+**AI / Data**
+<p align="left">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" alt="TensorFlow" />
+<img src="https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white" alt="Keras" />
+<img src="https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white" alt="NumPy" />
+<img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
+<img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
+</p>
 
-## Araştırma Sorusu
+**Mobile**
+<p align="left">
+<img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart" />
+<img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black" alt="Firebase" />
+</p>
 
-İlk veri incelememizde, HaluEval QA kümesinde halüsinasyonlu cevapların doğru cevaplardan **belirgin şekilde daha uzun** olduğunu gördük (ortalama ~11 kelimeye karşı ~2 kelime; örneklerin ~%96'sında halüsinasyonlu cevap daha uzun). Bu, bir modelin anlamı öğrenmeden yalnızca uzunluğa bakarak yüksek başarı elde edebileceği anlamına gelir.
+**Web & Other**
+<p align="left">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+<img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+<img src="https://img.shields.io/badge/SQL-CC292B?style=flat-square&logo=sqlite&logoColor=white" alt="SQL" />
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
+<img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=c%2B%2B&logoColor=white" alt="C++" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+<img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+</p>
 
-Bu yüzden projemizin temel sorusu:
+---
 
-> **Transformer tabanlı modeller kaynak–cevap tutarlılığını gerçekten mi öğreniyor, yoksa uzunluk gibi yüzeysel ipuçlarına mı dayanıyor?**
+### 📚 Currently Exploring
 
-## Veri Seti
+<p>
+  <img src="https://img.shields.io/badge/AI%20Agents-10A37F?style=flat-square&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/LLMs-FF6F00?style=flat-square&logo=tensorflow&logoColor=white" />
+  <img src="https://img.shields.io/badge/Computer%20Vision-5C3EE8?style=flat-square&logo=opencv&logoColor=white" />
+  <img src="https://img.shields.io/badge/Cloud-4285F4?style=flat-square&logo=googlecloud&logoColor=white" />
+</p>
 
-[HaluEval](https://github.com/RUCAIBox/HaluEval) – QA alt kümesi (10.000 soru → 20.000 ikili örnek).
+---
 
-- Bölme: **soru bazlı** (`GroupShuffleSplit`) %70 eğitim / %15 doğrulama / %15 test. Aynı sorunun doğru ve yanlış cevabı asla farklı kümelere düşmez (veri sızıntısı önlemi).
-- Ek test kümesi: **uzunluğu eşitlenmiş** test kümesi (kısayolu ortadan kaldırmak için).
+### 🔥 GitHub Streak
 
-## Modeller (plan)
+<p align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=senadogan23&theme=tokyonight&hide_border=true" />
+</p>
 
-| Rol | Model |
-|---|---|
-| Kısayol baseline | Sadece cevap uzunluğu + Lojistik Regresyon |
-| Klasik baseline | TF-IDF + Lojistik Regresyon |
-| Embedding baseline | Sentence Transformer (kaynak, cevap) benzerliği + MLP |
-| Karşılaştırma modeli | BERT-base (cross-encoder, fine-tune) |
-| **Ana model** | **DeBERTa-v3-base** (cross-encoder, fine-tune) |
+---
 
-**Metrikler:** Precision, Recall, F1, ROC-AUC, PR-AUC, Confusion Matrix
+### 📫 Let's Connect
 
-**Demo:** Gradio arayüzü — kaynak metin ve cevap girilir, halüsinasyon olasılığı gösterilir.
-
-## Klasör Yapısı
-
-```
-├── notebooks/        # Adım adım deney notebook'ları (01_, 02_, ...)
-├── src/              # Tekrar kullanılan kodlar (veri yükleme, bölme, metrikler)
-├── data/             # (git'e eklenmez) indirilen ve işlenen veri
-├── results/          # Grafikler, tablolar, metrik çıktıları
-├── docs/             # Görev dağılımı, literatür notları, öneri formu taslakları
-└── app/              # Gradio demo uygulaması (ileride)
-```
-
-## Nasıl Çalıştırılır
-
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/01_veri_inceleme.ipynb
-```
-
-Veya Google Colab'da: notebook'u açıp **Runtime → Run all**.
-
-## İlerleme
-
-Ayrıntılı görev listesi ve takvim: [`docs/GOREVLER.md`](docs/GOREVLER.md)
-
-- [x] Proje konusu ve kapsamın belirlenmesi
-- [x] Veri setinin temini ve ilk inceleme (EDA)
-- [ ] Literatür taraması (10+ kaynak)
-- [ ] Baseline modeller
-- [ ] Proje Öneri Formu
-- [ ] BERT / DeBERTa fine-tuning
-- [ ] Uzunluğu eşitlenmiş test deneyi
-- [ ] Hata analizi
-- [ ] Gradio demo
-- [ ] Proje raporu ve sunum
+<p align="left">
+<a href="https://www.linkedin.com/in/senadogan23/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:drsenadogan@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
