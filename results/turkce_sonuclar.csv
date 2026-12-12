@@ -1,0 +1,7 @@
+kume,n,metrik,ingilizce_orijinal,turkce_ceviri_ile,fark
+genel_test_300,600,f1,0.9983,0.9255,-0.0729
+genel_test_300,600,acc,0.9983,0.92,-0.0783
+genel_test_300,600,roc_auc,0.9991,0.9837,-0.0154
+kontrollu_test,448,f1,0.9751,0.9266,-0.0484
+kontrollu_test,448,acc,0.9754,0.9219,-0.0536
+kontrollu_test,448,roc_auc,0.9905,0.9828,-0.0078

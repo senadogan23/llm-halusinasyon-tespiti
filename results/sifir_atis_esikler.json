@@ -1,0 +1,14 @@
+{
+ "qa": {
+  "esik": 0.86,
+  "dogrulama_f1": 0.6613351877607788
+ },
+ "dialogue": {
+  "esik": 0.99,
+  "dogrulama_f1": 0.7104129718773752
+ },
+ "summarization": {
+  "esik": 0.14,
+  "dogrulama_f1": 0.6831395348837209
+ }
+}

@@ -1,0 +1,4 @@
+model,dialogue_ctrl,dialogue_test
+M5,0.8286,0.8931
+M5_cross,0.666,0.6791
+F1 düşüşü (M5 - M5_cross),0.16259999999999997,0.21399999999999997

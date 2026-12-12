@@ -1,3 +1,21 @@
 tag,name,base_model,train_tasks,answer_only,seed,lr,max_len,batch,n_train,n_val,epochs_run,best_epoch,best_val_f1,minutes,peak_gpu_gb
-M5_qa,M5,microsoft/deberta-v3-base,qa,False,42,2e-05,256,16x2,13986,3002,3.0,2.0,0.9963296629963296,32.6,7.23
-M6_qa,M6,microsoft/deberta-v3-base,qa,True,42,2e-05,256,8x4,13986,3002,3.0,2.0,0.9783344617467841,12.4,3.62
+M5_qa,M5,microsoft/deberta-v3-base,qa,False,42,2e-05,256.0,16x2,13986,3002,3.0,2.0,0.9963296629963296,32.6,7.23
+M6_qa,M6,microsoft/deberta-v3-base,qa,True,42,2e-05,256.0,8x4,13986,3002,3.0,2.0,0.9783344617467841,12.4,3.62
+M4_qa,M4,bert-base-uncased,qa,False,42,2e-05,256.0,8x4,13986,3002,3.0,2.0,0.9912810194500336,24.5,2.7
+M5_mnli_qa,M5_mnli,MoritzLaurer/DeBERTa-v3-base-mnli,qa,False,42,2e-05,256.0,8x4,13986,3002,3.0,2.0,0.9963247577681257,42.8,5.14
+M5_dialogue,M5,microsoft/deberta-v3-base,dialogue,False,42,2e-05,256.0,8x4,14002,2980,3.0,2.0,0.8985709306378529,25.7,5.15
+M6_dialogue,M6,microsoft/deberta-v3-base,dialogue,True,42,2e-05,256.0,8x4,14002,2980,3.0,2.0,0.8460461861441567,38.4,3.9
+M5_summarization,M5,microsoft/deberta-v3-base,summarization,False,42,2e-05,512.0,2x16,4000,1000,4.0,4.0,0.9651046859421735,47.2,4.37
+M6_summarization,M6,microsoft/deberta-v3-base,summarization,True,42,2e-05,512.0,8x4,4000,1000,3.0,2.0,0.963402571711177,10.3,4.02
+M5_cross_qa+summarization,M5_cross,microsoft/deberta-v3-base,qa+summarization,False,42,2e-05,384.0,4x8,7500,4002,4.0,4.0,0.981425702811245,49.8,4.82
+M2_qa,M2,BiLSTM (sıfırdan),qa,False,42,0.001,,64,13986,3002,4.0,1.0,0.9373385012919897,3.8,0.32
+M2_dialogue,M2,BiLSTM (sıfırdan),dialogue,False,42,0.001,,64,14002,2980,15.0,12.0,0.8141407070353518,12.5,0.32
+M2_summarization,M2,BiLSTM (sıfırdan),summarization,False,42,0.001,,64,13998,3000,10.0,7.0,0.9433835845896147,4.9,1.09
+M3_qa,M3,sentence-transformers/all-MiniLM-L6-v2,qa,False,42,0.001,,256,13986,3002,16.0,10.0,0.959349593495935,0.2,1.09
+M3_dialogue,M3,sentence-transformers/all-MiniLM-L6-v2,dialogue,False,42,0.001,,256,14002,2980,14.0,8.0,0.751869918699187,0.2,1.09
+M3_summarization,M3,sentence-transformers/all-MiniLM-L6-v2,summarization,False,42,0.001,,256,13998,3000,23.0,17.0,0.8191663931736134,0.5,1.09
+M5@s43_qa,M5@s43,microsoft/deberta-v3-base,qa,False,43,2e-05,256.0,8x4,13986,3002,4.0,4.0,0.9963247577681257,17.0,5.13
+M5@s44_qa,M5@s44,microsoft/deberta-v3-base,qa,False,44,2e-05,256.0,8x4,13986,3002,4.0,3.0,0.9956594323873121,16.7,5.13
+abl_lr1e-05_qa,abl_lr1e-05,microsoft/deberta-v3-base,qa,False,42,1e-05,256.0,8x4,6000,3002,4.0,4.0,0.9922948073701843,8.4,5.14
+abl_lr2e-05_qa,abl_lr2e-05,microsoft/deberta-v3-base,qa,False,42,2e-05,256.0,8x4,6000,3002,4.0,4.0,0.9943124790899966,8.5,5.14
+abl_lr3e-05_qa,abl_lr3e-05,microsoft/deberta-v3-base,qa,False,42,3e-05,256.0,8x4,6000,3002,3.0,2.0,0.9922844682992285,6.3,5.14

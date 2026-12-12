@@ -1,0 +1,7988 @@
+[12:09:54] ======================================================================
+[12:09:54] Toplu çalıştırma başladı (14 adım)
+[12:09:54] --- 1/14: M4 BERT - QA
+
+== M4_qa | bert-base-uncased | eğitim=13986 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\sinir_aglari_proje\llm-halusinasyon-tespiti\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\senad\.cache\huggingface\hub\models--bert-base-uncased. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+                                                 
+{'loss': '2.569', 'grad_norm': '25.23', 'learning_rate': '5.6e-06', 'epoch': '0.1144'}
+
+                                                  
+{'loss': '1.48', 'grad_norm': '14.63', 'learning_rate': '1.12e-05', 'epoch': '0.2287'}
+
+                                                  
+{'loss': '0.4768', 'grad_norm': '1.962', 'learning_rate': '1.68e-05', 'epoch': '0.3431'}
+
+                                                  
+{'loss': '0.5124', 'grad_norm': '18.94', 'learning_rate': '1.973e-05', 'epoch': '0.4574'}
+
+                                                  
+{'loss': '0.4701', 'grad_norm': '6.014', 'learning_rate': '1.91e-05', 'epoch': '0.5718'}
+
+                                                  
+{'loss': '0.2975', 'grad_norm': '0.5158', 'learning_rate': '1.847e-05', 'epoch': '0.6861'}
+
+                                                  
+{'loss': '0.3261', 'grad_norm': '0.2382', 'learning_rate': '1.784e-05', 'epoch': '0.8005'}
+
+                                                  
+{'loss': '0.3934', 'grad_norm': '5.052', 'learning_rate': '1.721e-05', 'epoch': '0.9148'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.07163', 'eval_f1': '0.9862', 'eval_acc': '0.9863', 'eval_runtime': '25.67', 'eval_samples_per_second': '116.9', 'eval_steps_per_second': '7.323', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.2758', 'grad_norm': '0.1858', 'learning_rate': '1.658e-05', 'epoch': '1.027'}
+
+                                                  
+{'loss': '0.2181', 'grad_norm': '0.2131', 'learning_rate': '1.594e-05', 'epoch': '1.142'}
+
+                                                  
+{'loss': '0.2351', 'grad_norm': '4.263', 'learning_rate': '1.531e-05', 'epoch': '1.256'}
+
+                                                  
+{'loss': '0.1631', 'grad_norm': '6.511', 'learning_rate': '1.469e-05', 'epoch': '1.37'}
+
+                                                  
+{'loss': '0.2188', 'grad_norm': '0.2214', 'learning_rate': '1.405e-05', 'epoch': '1.485'}
+
+                                                  
+{'loss': '0.2', 'grad_norm': '81.17', 'learning_rate': '1.342e-05', 'epoch': '1.599'}
+
+                                                  
+{'loss': '0.2162', 'grad_norm': '0.1428', 'learning_rate': '1.28e-05', 'epoch': '1.714'}
+
+                                                  
+{'loss': '0.1773', 'grad_norm': '0.09229', 'learning_rate': '1.216e-05', 'epoch': '1.828'}
+
+                                                  
+{'loss': '0.2704', 'grad_norm': '0.1457', 'learning_rate': '1.153e-05', 'epoch': '1.942'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.0458', 'eval_f1': '0.9913', 'eval_acc': '0.9913', 'eval_runtime': '34.89', 'eval_samples_per_second': '86.05', 'eval_steps_per_second': '5.389', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.1052', 'grad_norm': '10.27', 'learning_rate': '1.089e-05', 'epoch': '2.055'}
+
+                                                  
+{'loss': '0.2004', 'grad_norm': '0.1689', 'learning_rate': '1.026e-05', 'epoch': '2.169'}
+
+                                                   
+{'loss': '0.1279', 'grad_norm': '0.1772', 'learning_rate': '9.626e-06', 'epoch': '2.284'}
+
+                                                   
+{'loss': '0.09179', 'grad_norm': '0.06006', 'learning_rate': '8.992e-06', 'epoch': '2.398'}
+
+                                                   
+{'loss': '0.07497', 'grad_norm': '0.05105', 'learning_rate': '8.358e-06', 'epoch': '2.512'}
+
+                                                   
+{'loss': '0.1824', 'grad_norm': '0.06435', 'learning_rate': '7.724e-06', 'epoch': '2.627'}
+
+                                                   
+{'loss': '0.1667', 'grad_norm': '0.182', 'learning_rate': '7.089e-06', 'epoch': '2.741'}
+
+                                                   
+{'loss': '0.1438', 'grad_norm': '5.751', 'learning_rate': '6.455e-06', 'epoch': '2.855'}
+
+                                                   
+{'loss': '0.1045', 'grad_norm': '0.8289', 'learning_rate': '5.821e-06', 'epoch': '2.97'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.06808', 'eval_f1': '0.9862', 'eval_acc': '0.9863', 'eval_runtime': '28.09', 'eval_samples_per_second': '106.9', 'eval_steps_per_second': '6.692', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'train_runtime': '1424', 'train_samples_per_second': '29.47', 'train_steps_per_second': '0.923', 'train_loss': '0.369', 'epoch': '3'}
+
+[transformers] There were unexpected keys in the checkpoint model loaded: ['bert.embeddings.LayerNorm.beta', 'bert.embeddings.LayerNorm.gamma', 'bert.encoder.layer.0.attention.output.LayerNorm.beta', 'bert.encoder.layer.0.attention.output.LayerNorm.gamma', 'bert.encoder.layer.0.output.LayerNorm.beta', 'bert.encoder.layer.0.output.LayerNorm.gamma', 'bert.encoder.layer.1.attention.output.LayerNorm.beta', 'bert.encoder.layer.1.attention.output.LayerNorm.gamma', 'bert.encoder.layer.1.output.LayerNorm.beta', 'bert.encoder.layer.1.output.LayerNorm.gamma', 'bert.encoder.layer.2.attention.output.LayerNorm.beta', 'bert.encoder.layer.2.attention.output.LayerNorm.gamma', 'bert.encoder.layer.2.output.LayerNorm.beta', 'bert.encoder.layer.2.output.LayerNorm.gamma', 'bert.encoder.layer.3.attention.output.LayerNorm.beta', 'bert.encoder.layer.3.attention.output.LayerNorm.gamma', 'bert.encoder.layer.3.output.LayerNorm.beta', 'bert.encoder.layer.3.output.LayerNorm.gamma', 'bert.encoder.layer.4.attention.output.LayerNorm.beta', 'bert.encoder.layer.4.attention.output.LayerNorm.gamma', 'bert.encoder.layer.4.output.LayerNorm.beta', 'bert.encoder.layer.4.output.LayerNorm.gamma', 'bert.encoder.layer.5.attention.output.LayerNorm.beta', 'bert.encoder.layer.5.attention.output.LayerNorm.gamma', 'bert.encoder.layer.5.output.LayerNorm.beta', 'bert.encoder.layer.5.output.LayerNorm.gamma', 'bert.encoder.layer.6.attention.output.LayerNorm.beta', 'bert.encoder.layer.6.attention.output.LayerNorm.gamma', 'bert.encoder.layer.6.output.LayerNorm.beta', 'bert.encoder.layer.6.output.LayerNorm.gamma', 'bert.encoder.layer.7.attention.output.LayerNorm.beta', 'bert.encoder.layer.7.attention.output.LayerNorm.gamma', 'bert.encoder.layer.7.output.LayerNorm.beta', 'bert.encoder.layer.7.output.LayerNorm.gamma', 'bert.encoder.layer.8.attention.output.LayerNorm.beta', 'bert.encoder.layer.8.attention.output.LayerNorm.gamma', 'bert.encoder.layer.8.output.LayerNorm.beta', 'bert.encoder.layer.8.output.LayerNorm.gamma', 'bert.encoder.layer.9.attention.output.LayerNorm.beta', 'bert.encoder.layer.9.attention.output.LayerNorm.gamma', 'bert.encoder.layer.9.output.LayerNorm.beta', 'bert.encoder.layer.9.output.LayerNorm.gamma', 'bert.encoder.layer.10.attention.output.LayerNorm.beta', 'bert.encoder.layer.10.attention.output.LayerNorm.gamma', 'bert.encoder.layer.10.output.LayerNorm.beta', 'bert.encoder.layer.10.output.LayerNorm.gamma', 'bert.encoder.layer.11.attention.output.LayerNorm.beta', 'bert.encoder.layer.11.attention.output.LayerNorm.gamma', 'bert.encoder.layer.11.output.LayerNorm.beta', 'bert.encoder.layer.11.output.LayerNorm.gamma'].
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.071626 0.986172  0.986342
+   2.0   0.045800 0.991281  0.991339
+   3.0   0.068081 0.986163  0.986342
+
+  M4           qa_test              F1=0.9917  Acc=0.9917  ROC-AUC=0.9980  PR-AUC=0.9987
+
+  M4           qa_ctrl              F1=0.9658  Acc=0.9665  ROC-AUC=0.9821  PR-AUC=0.9886
+en iyi doğrulama F1=0.9913 (epoch 2.0) | süre 24.5 dk | en yüksek GPU bellek 2.70 GB
+[12:35:18]     TAMAM | 25.4 dk
+[12:35:18] --- 2/14: M5-MNLI başlangıçlı DeBERTa - QA
+
+== M5_mnli_qa | MoritzLaurer/DeBERTa-v3-base-mnli | eğitim=13986 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\sinir_aglari_proje\llm-halusinasyon-tespiti\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\senad\.cache\huggingface\hub\models--MoritzLaurer--DeBERTa-v3-base-mnli. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\sinir_aglari_proje\llm-halusinasyon-tespiti\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\senad\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[transformers] You passed `num_labels=2` which is incompatible to the `id2label` map of length `3`.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: MoritzLaurer/DeBERTa-v3-base-mnli
+Key               | Status   |                                                                                       
+------------------+----------+---------------------------------------------------------------------------------------
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3]) vs model:torch.Size([2])          
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([3, 768]) vs model:torch.Size([2, 768])
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                   
+{'loss': '3.114', 'grad_norm': '10.88', 'learning_rate': '5.371e-06', 'epoch': '0.1144'}
+
+                                                    
+{'loss': '1.75', 'grad_norm': '10.87', 'learning_rate': '1.109e-05', 'epoch': '0.2287'}
+
+                                                  
+{'loss': '0.3862', 'grad_norm': '0.7091', 'learning_rate': '1.68e-05', 'epoch': '0.3431'}
+
+                                                  
+{'loss': '0.229', 'grad_norm': '50.06', 'learning_rate': '1.973e-05', 'epoch': '0.4574'}
+
+                                                  
+{'loss': '0.2103', 'grad_norm': '0.169', 'learning_rate': '1.911e-05', 'epoch': '0.5718'}
+
+                                                  
+{'loss': '0.1992', 'grad_norm': '0.1247', 'learning_rate': '1.848e-05', 'epoch': '0.6861'}
+
+                                                  
+{'loss': '0.1822', 'grad_norm': '0.156', 'learning_rate': '1.784e-05', 'epoch': '0.8005'}
+
+                                                  
+{'loss': '0.3796', 'grad_norm': '0.2521', 'learning_rate': '1.721e-05', 'epoch': '0.9148'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.0283', 'eval_f1': '0.9957', 'eval_acc': '0.9957', 'eval_runtime': '49.25', 'eval_samples_per_second': '60.96', 'eval_steps_per_second': '3.817', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.1509', 'grad_norm': '0.08121', 'learning_rate': '1.658e-05', 'epoch': '1.027'}
+
+                                                  
+{'loss': '0.1357', 'grad_norm': '0.1528', 'learning_rate': '1.594e-05', 'epoch': '1.142'}
+
+                                                  
+{'loss': '0.1915', 'grad_norm': '10.39', 'learning_rate': '1.531e-05', 'epoch': '1.256'}
+
+                                                  
+{'loss': '0.0808', 'grad_norm': '0.1141', 'learning_rate': '1.467e-05', 'epoch': '1.37'}
+
+                                                  
+{'loss': '0.1399', 'grad_norm': '0.1097', 'learning_rate': '1.404e-05', 'epoch': '1.485'}
+
+                                                  
+{'loss': '0.09557', 'grad_norm': '0.06318', 'learning_rate': '1.341e-05', 'epoch': '1.599'}
+
+                                                  
+{'loss': '0.1503', 'grad_norm': '0.06918', 'learning_rate': '1.277e-05', 'epoch': '1.714'}
+
+                                                  
+{'loss': '0.09658', 'grad_norm': '0.05813', 'learning_rate': '1.214e-05', 'epoch': '1.828'}
+
+                                                  
+{'loss': '0.1841', 'grad_norm': '0.06603', 'learning_rate': '1.15e-05', 'epoch': '1.942'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.02147', 'eval_f1': '0.9963', 'eval_acc': '0.9963', 'eval_runtime': '42.52', 'eval_samples_per_second': '70.6', 'eval_steps_per_second': '4.421', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.1045', 'grad_norm': '0.06192', 'learning_rate': '1.087e-05', 'epoch': '2.055'}
+
+                                                  
+{'loss': '0.1559', 'grad_norm': '0.07287', 'learning_rate': '1.023e-05', 'epoch': '2.169'}
+
+                                                   
+{'loss': '0.1188', 'grad_norm': '0.1252', 'learning_rate': '9.601e-06', 'epoch': '2.284'}
+
+                                                   
+{'loss': '0.06954', 'grad_norm': '0.0429', 'learning_rate': '8.966e-06', 'epoch': '2.398'}
+
+                                                   
+{'loss': '0.002646', 'grad_norm': '0.06202', 'learning_rate': '8.332e-06', 'epoch': '2.512'}
+
+                                                   
+{'loss': '0.08936', 'grad_norm': '0.05065', 'learning_rate': '7.698e-06', 'epoch': '2.627'}
+
+                                                   
+{'loss': '0.1695', 'grad_norm': '0.2252', 'learning_rate': '7.064e-06', 'epoch': '2.741'}
+
+                                                   
+{'loss': '0.06041', 'grad_norm': '6.041', 'learning_rate': '6.43e-06', 'epoch': '2.855'}
+
+                                                   
+{'loss': '0.06012', 'grad_norm': '0.1377', 'learning_rate': '5.796e-06', 'epoch': '2.97'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.02335', 'eval_f1': '0.9963', 'eval_acc': '0.9963', 'eval_runtime': '44.36', 'eval_samples_per_second': '67.67', 'eval_steps_per_second': '4.238', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'train_runtime': '2511', 'train_samples_per_second': '16.71', 'train_steps_per_second': '0.523', 'train_loss': '0.3238', 'epoch': '3'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.028303 0.995665  0.995670
+   2.0   0.021468 0.996325  0.996336
+   3.0   0.023351 0.996325  0.996336
+
+  M5_mnli      qa_test              F1=0.9967  Acc=0.9967  ROC-AUC=0.9986  PR-AUC=0.9991
+
+  M5_mnli      qa_ctrl              F1=0.9819  Acc=0.9821  ROC-AUC=0.9901  PR-AUC=0.9938
+en iyi doğrulama F1=0.9963 (epoch 2.0) | süre 42.8 dk | en yüksek GPU bellek 5.14 GB
+[13:21:07]     TAMAM | 45.8 dk
+[13:21:07] --- 3/14: Sıfır-atış MNLI - 3 görev
+
+Etiketler: {0: 'entailment', 1: 'neutral', 2: 'contradiction'} | gerektirme sınıfı: 0
+[qa] doğrulamada seçilen eşik 0.86 (doğrulama F1 0.6613)
+  M5_zeroshot  qa_test              F1=0.6444  Acc=0.6610  ROC-AUC=0.6923  PR-AUC=0.7683
+  M5_zeroshot  qa_ctrl              F1=0.6586  Acc=0.6853  ROC-AUC=0.7066  PR-AUC=0.7834
+[dialogue] doğrulamada seçilen eşik 0.99 (doğrulama F1 0.7104)
+  M5_zeroshot  dialogue_test        F1=0.6941  Acc=0.5938  ROC-AUC=0.7164  PR-AUC=0.6956
+  M5_zeroshot  dialogue_ctrl        F1=0.6931  Acc=0.5904  ROC-AUC=0.6889  PR-AUC=0.6617
+[summarization] doğrulamada seçilen eşik 0.14 (doğrulama F1 0.6831)
+  M5_zeroshot  summarization_test   F1=0.6796  Acc=0.5610  ROC-AUC=0.6645  PR-AUC=0.6478
+  M5_zeroshot  summarization_ctrl   F1=0.6868  Acc=0.5839  ROC-AUC=0.6730  PR-AUC=0.6754
+[13:26:04]     TAMAM | 4.9 dk
+[13:26:04] --- 4/14: M5 - diyalog (kaydet)
+
+== M5_dialogue | microsoft/deberta-v3-base | eğitim=14002 doğrulama=2980 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                 
+{'loss': '2.773', 'grad_norm': '5.72', 'learning_rate': '5.6e-06', 'epoch': '0.1142'}
+
+                                                  
+{'loss': '2.774', 'grad_norm': '2.64', 'learning_rate': '1.131e-05', 'epoch': '0.2284'}
+
+                                                  
+{'loss': '2.635', 'grad_norm': '8.486', 'learning_rate': '1.68e-05', 'epoch': '0.3427'}
+
+                                                  
+{'loss': '1.932', 'grad_norm': '13.88', 'learning_rate': '1.972e-05', 'epoch': '0.4569'}
+
+                                                  
+{'loss': '1.583', 'grad_norm': '18.98', 'learning_rate': '1.909e-05', 'epoch': '0.5711'}
+
+                                                  
+{'loss': '1.475', 'grad_norm': '28.64', 'learning_rate': '1.845e-05', 'epoch': '0.6853'}
+
+                                                  
+{'loss': '1.298', 'grad_norm': '24.09', 'learning_rate': '1.782e-05', 'epoch': '0.7995'}
+
+                                                  
+{'loss': '1.292', 'grad_norm': '14.93', 'learning_rate': '1.718e-05', 'epoch': '0.9138'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.3112', 'eval_f1': '0.8773', 'eval_acc': '0.8708', 'eval_runtime': '34.37', 'eval_samples_per_second': '86.71', 'eval_steps_per_second': '5.441', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '1.054', 'grad_norm': '31.93', 'learning_rate': '1.655e-05', 'epoch': '1.027'}
+
+                                                  
+{'loss': '0.9757', 'grad_norm': '27.81', 'learning_rate': '1.592e-05', 'epoch': '1.142'}
+
+                                                  
+{'loss': '0.9138', 'grad_norm': '32.67', 'learning_rate': '1.528e-05', 'epoch': '1.256'}
+
+                                                  
+{'loss': '0.9265', 'grad_norm': '10.45', 'learning_rate': '1.465e-05', 'epoch': '1.37'}
+
+                                                  
+{'loss': '0.8556', 'grad_norm': '25.88', 'learning_rate': '1.401e-05', 'epoch': '1.484'}
+
+                                                  
+{'loss': '0.9079', 'grad_norm': '27.29', 'learning_rate': '1.338e-05', 'epoch': '1.599'}
+
+                                                  
+{'loss': '0.8385', 'grad_norm': '5.674', 'learning_rate': '1.275e-05', 'epoch': '1.713'}
+
+                                                  
+{'loss': '0.9273', 'grad_norm': '15.27', 'learning_rate': '1.211e-05', 'epoch': '1.827'}
+
+                                                  
+{'loss': '0.9402', 'grad_norm': '24.37', 'learning_rate': '1.148e-05', 'epoch': '1.941'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.2277', 'eval_f1': '0.8986', 'eval_acc': '0.9023', 'eval_runtime': '36.74', 'eval_samples_per_second': '81.12', 'eval_steps_per_second': '5.09', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.9059', 'grad_norm': '30.35', 'learning_rate': '1.084e-05', 'epoch': '2.055'}
+
+                                                  
+{'loss': '0.648', 'grad_norm': '5.624', 'learning_rate': '1.022e-05', 'epoch': '2.169'}
+
+                                                   
+{'loss': '0.6468', 'grad_norm': '16.13', 'learning_rate': '9.588e-06', 'epoch': '2.283'}
+
+                                                   
+{'loss': '0.6176', 'grad_norm': '32.9', 'learning_rate': '8.954e-06', 'epoch': '2.397'}
+
+                                                   
+{'loss': '0.6257', 'grad_norm': '45.94', 'learning_rate': '8.32e-06', 'epoch': '2.512'}
+
+                                                   
+{'loss': '0.5998', 'grad_norm': '46.95', 'learning_rate': '7.685e-06', 'epoch': '2.626'}
+
+                                                   
+{'loss': '0.5555', 'grad_norm': '9.543', 'learning_rate': '7.051e-06', 'epoch': '2.74'}
+
+                                                   
+{'loss': '0.5976', 'grad_norm': '16.92', 'learning_rate': '6.417e-06', 'epoch': '2.854'}
+
+                                                   
+{'loss': '0.6005', 'grad_norm': '21.28', 'learning_rate': '5.783e-06', 'epoch': '2.969'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.3063', 'eval_f1': '0.8963', 'eval_acc': '0.8899', 'eval_runtime': '44.44', 'eval_samples_per_second': '67.06', 'eval_steps_per_second': '4.208', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'train_runtime': '1483', 'train_samples_per_second': '28.32', 'train_steps_per_second': '0.886', 'train_loss': '1.145', 'epoch': '3'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.311161 0.877349  0.870805
+   2.0   0.227739 0.898571  0.902349
+   3.0   0.306276 0.896268  0.889933
+
+  M5           dialogue_test        F1=0.8931  Acc=0.8973  ROC-AUC=0.9650  PR-AUC=0.9692
+
+  M5           dialogue_ctrl        F1=0.8286  Acc=0.8414  ROC-AUC=0.9254  PR-AUC=0.9357
+
+Model kaydedildi: C:\sinir_aglari_proje\llm-halusinasyon-tespiti\models\M5_dialogue
+en iyi doğrulama F1=0.8986 (epoch 2.0) | süre 25.7 dk | en yüksek GPU bellek 5.15 GB
+[13:52:27]     TAMAM | 26.4 dk
+[13:52:27] --- 5/14: M6 - diyalog (kaydet)
+
+== M6_dialogue | microsoft/deberta-v3-base | eğitim=14002 doğrulama=2980 | yalnız-yanıt=True | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                 
+{'loss': '2.771', 'grad_norm': '5.543', 'learning_rate': '5.6e-06', 'epoch': '0.1142'}
+
+                                                  
+{'loss': '2.605', 'grad_norm': '12.99', 'learning_rate': '1.109e-05', 'epoch': '0.2284'}
+
+                                                  
+{'loss': '1.948', 'grad_norm': '10.81', 'learning_rate': '1.669e-05', 'epoch': '0.3427'}
+
+                                                  
+{'loss': '1.863', 'grad_norm': '14.85', 'learning_rate': '1.973e-05', 'epoch': '0.4569'}
+
+                                                  
+{'loss': '1.588', 'grad_norm': '14.7', 'learning_rate': '1.91e-05', 'epoch': '0.5711'}
+
+                                                  
+{'loss': '1.683', 'grad_norm': '14.97', 'learning_rate': '1.847e-05', 'epoch': '0.6853'}
+
+                                                  
+{'loss': '1.64', 'grad_norm': '11.7', 'learning_rate': '1.783e-05', 'epoch': '0.7995'}
+
+                                                  
+{'loss': '1.611', 'grad_norm': '17.82', 'learning_rate': '1.72e-05', 'epoch': '0.9138'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.3684', 'eval_f1': '0.8424', 'eval_acc': '0.8326', 'eval_runtime': '50.01', 'eval_samples_per_second': '59.59', 'eval_steps_per_second': '3.739', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '1.34', 'grad_norm': '13.28', 'learning_rate': '1.656e-05', 'epoch': '1.027'}
+
+                                                  
+{'loss': '1.262', 'grad_norm': '16.75', 'learning_rate': '1.593e-05', 'epoch': '1.142'}
+
+                                                  
+{'loss': '1.319', 'grad_norm': '49.41', 'learning_rate': '1.529e-05', 'epoch': '1.256'}
+
+                                                  
+{'loss': '1.276', 'grad_norm': '10.62', 'learning_rate': '1.466e-05', 'epoch': '1.37'}
+
+                                                  
+{'loss': '1.238', 'grad_norm': '12.31', 'learning_rate': '1.403e-05', 'epoch': '1.484'}
+
+                                                  
+{'loss': '1.211', 'grad_norm': '16.16', 'learning_rate': '1.339e-05', 'epoch': '1.599'}
+
+                                                  
+{'loss': '1.277', 'grad_norm': '18', 'learning_rate': '1.276e-05', 'epoch': '1.713'}
+
+                                                  
+{'loss': '1.211', 'grad_norm': '10.77', 'learning_rate': '1.212e-05', 'epoch': '1.827'}
+
+                                                  
+{'loss': '1.303', 'grad_norm': '21.48', 'learning_rate': '1.149e-05', 'epoch': '1.941'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.3164', 'eval_f1': '0.846', 'eval_acc': '0.8523', 'eval_runtime': '36.7', 'eval_samples_per_second': '81.2', 'eval_steps_per_second': '5.095', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '1.278', 'grad_norm': '20.51', 'learning_rate': '1.086e-05', 'epoch': '2.055'}
+
+                                                  
+{'loss': '1.032', 'grad_norm': '29.04', 'learning_rate': '1.022e-05', 'epoch': '2.169'}
+
+                                                   
+{'loss': '1.053', 'grad_norm': '24.05', 'learning_rate': '9.588e-06', 'epoch': '2.283'}
+
+                                                   
+{'loss': '0.937', 'grad_norm': '17.01', 'learning_rate': '8.954e-06', 'epoch': '2.397'}
+
+                                                   
+{'loss': '0.961', 'grad_norm': '11.97', 'learning_rate': '8.32e-06', 'epoch': '2.512'}
+
+                                                   
+{'loss': '0.9433', 'grad_norm': '19.37', 'learning_rate': '7.685e-06', 'epoch': '2.626'}
+
+                                                   
+{'loss': '0.9959', 'grad_norm': '16.02', 'learning_rate': '7.051e-06', 'epoch': '2.74'}
+
+                                                   
+{'loss': '0.9271', 'grad_norm': '14.19', 'learning_rate': '6.417e-06', 'epoch': '2.854'}
+
+                                                   
+{'loss': '1.019', 'grad_norm': '19.74', 'learning_rate': '5.783e-06', 'epoch': '2.969'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.4158', 'eval_f1': '0.8398', 'eval_acc': '0.8258', 'eval_runtime': '33.82', 'eval_samples_per_second': '88.11', 'eval_steps_per_second': '5.529', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'train_runtime': '2236', 'train_samples_per_second': '18.79', 'train_steps_per_second': '0.588', 'train_loss': '1.391', 'epoch': '3'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.368350 0.842438  0.832550
+   2.0   0.316447 0.846046  0.852349
+   3.0   0.415786 0.839765  0.825839
+
+  M6           dialogue_test        F1=0.8538  Acc=0.8608  ROC-AUC=0.9392  PR-AUC=0.9463
+
+  M6           dialogue_ctrl        F1=0.7583  Acc=0.7823  ROC-AUC=0.8683  PR-AUC=0.8822
+
+Model kaydedildi: C:\sinir_aglari_proje\llm-halusinasyon-tespiti\models\M6_dialogue
+en iyi doğrulama F1=0.8460 (epoch 2.0) | süre 38.4 dk | en yüksek GPU bellek 3.90 GB
+[14:32:02]     TAMAM | 39.6 dk
+[14:32:02] --- 6/14: M5 - özetleme (kaydet)
+
+== M5_summarization | microsoft/deberta-v3-base | eğitim=4000 doğrulama=1000 | yalnız-yanıt=False | max_len=512 | batch=2x16=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                
+{'loss': '11.11', 'grad_norm': '8.693', 'learning_rate': '1.96e-05', 'epoch': '0.4'}
+
+                                                 
+{'loss': '8.186', 'grad_norm': '59.45', 'learning_rate': '1.8e-05', 'epoch': '0.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.3302', 'eval_f1': '0.8494', 'eval_acc': '0.866', 'eval_runtime': '44.44', 'eval_samples_per_second': '22.5', 'eval_steps_per_second': '5.626', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '5.111', 'grad_norm': '42.29', 'learning_rate': '1.578e-05', 'epoch': '1.2'}
+
+                                                 
+{'loss': '2.845', 'grad_norm': '157.1', 'learning_rate': '1.36e-05', 'epoch': '1.6'}
+
+                                                 
+{'loss': '2.259', 'grad_norm': '74.77', 'learning_rate': '1.138e-05', 'epoch': '2'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1269', 'eval_f1': '0.9618', 'eval_acc': '0.962', 'eval_runtime': '31.35', 'eval_samples_per_second': '31.89', 'eval_steps_per_second': '7.974', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '1.597', 'grad_norm': '202.2', 'learning_rate': '9.156e-06', 'epoch': '2.4'}
+
+                                                 
+{'loss': '1.745', 'grad_norm': '37.34', 'learning_rate': '6.933e-06', 'epoch': '2.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1696', 'eval_f1': '0.9646', 'eval_acc': '0.964', 'eval_runtime': '45.64', 'eval_samples_per_second': '21.91', 'eval_steps_per_second': '5.478', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.911', 'grad_norm': '168.1', 'learning_rate': '4.711e-06', 'epoch': '3.2'}
+
+                                                 
+{'loss': '0.7454', 'grad_norm': '75.88', 'learning_rate': '2.489e-06', 'epoch': '3.6'}
+
+                                                 
+{'loss': '0.8423', 'grad_norm': '19.41', 'learning_rate': '2.667e-07', 'epoch': '4'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1991', 'eval_f1': '0.9651', 'eval_acc': '0.965', 'eval_runtime': '43.17', 'eval_samples_per_second': '23.16', 'eval_steps_per_second': '5.791', 'epoch': '4'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'train_runtime': '2696', 'train_samples_per_second': '5.934', 'train_steps_per_second': '0.185', 'train_loss': '3.536', 'epoch': '4'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.330187 0.849438     0.866
+   2.0   0.126850 0.961771     0.962
+   3.0   0.169555 0.964637     0.964
+   4.0   0.199139 0.965105     0.965
+
+  M5           summarization_test   F1=0.9700  Acc=0.9700  ROC-AUC=0.9930  PR-AUC=0.9922
+
+  M5           summarization_ctrl   F1=0.9591  Acc=0.9599  ROC-AUC=0.9899  PR-AUC=0.9883
+
+Model kaydedildi: C:\sinir_aglari_proje\llm-halusinasyon-tespiti\models\M5_summarization
+en iyi doğrulama F1=0.9651 (epoch 4.0) | süre 47.2 dk | en yüksek GPU bellek 4.37 GB
+[15:20:00]     TAMAM | 48.0 dk
+[15:20:00] --- 7/14: M6 - özetleme (kaydet)
+
+== M6_summarization | microsoft/deberta-v3-base | eğitim=4000 doğrulama=1000 | yalnız-yanıt=True | max_len=512 | batch=8x4=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                
+{'loss': '2.633', 'grad_norm': '12.76', 'learning_rate': '1.96e-05', 'epoch': '0.4'}
+
+                                                 
+{'loss': '0.9645', 'grad_norm': '9.311', 'learning_rate': '1.796e-05', 'epoch': '0.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                               
+[A{'eval_loss': '0.1549', 'eval_f1': '0.9594', 'eval_acc': '0.959', 'eval_runtime': '21.46', 'eval_samples_per_second': '46.61', 'eval_steps_per_second': '2.936', 'epoch': '1'}
+
+
+
+                                               [A
+
+
+
+                                                 
+{'loss': '0.6304', 'grad_norm': '57.54', 'learning_rate': '1.578e-05', 'epoch': '1.2'}
+
+                                                 
+{'loss': '0.4277', 'grad_norm': '50.47', 'learning_rate': '1.356e-05', 'epoch': '1.6'}
+
+                                                 
+{'loss': '0.4604', 'grad_norm': '65.01', 'learning_rate': '1.133e-05', 'epoch': '2'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                               
+[A{'eval_loss': '0.1345', 'eval_f1': '0.9634', 'eval_acc': '0.963', 'eval_runtime': '22.28', 'eval_samples_per_second': '44.87', 'eval_steps_per_second': '2.827', 'epoch': '2'}
+
+
+
+                                               [A
+
+
+
+                                                 
+{'loss': '0.2713', 'grad_norm': '7.882', 'learning_rate': '9.111e-06', 'epoch': '2.4'}
+
+                                                 
+{'loss': '0.273', 'grad_norm': '52.48', 'learning_rate': '6.889e-06', 'epoch': '2.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                               
+[A{'eval_loss': '0.2077', 'eval_f1': '0.9574', 'eval_acc': '0.956', 'eval_runtime': '21.37', 'eval_samples_per_second': '46.8', 'eval_steps_per_second': '2.948', 'epoch': '3'}
+
+
+
+                                               [A
+
+
+
+                                                 
+{'train_runtime': '579.4', 'train_samples_per_second': '20.71', 'train_steps_per_second': '0.647', 'train_loss': '0.7708', 'epoch': '3'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.154889 0.959366     0.959
+   2.0   0.134475 0.963403     0.963
+   3.0   0.207651 0.957364     0.956
+
+  M6           summarization_test   F1=0.9692  Acc=0.9690  ROC-AUC=0.9947  PR-AUC=0.9945
+
+  M6           summarization_ctrl   F1=0.9597  Acc=0.9599  ROC-AUC=0.9900  PR-AUC=0.9879
+
+Model kaydedildi: C:\sinir_aglari_proje\llm-halusinasyon-tespiti\models\M6_summarization
+en iyi doğrulama F1=0.9634 (epoch 2.0) | süre 10.3 dk | en yüksek GPU bellek 4.02 GB
+[15:31:00]     TAMAM | 11.0 dk
+[15:31:00] --- 8/14: Türkçe deney
+Türkçe alt küme: 476 örnek, 1048 satır
+EN -> TR çeviri ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\sinir_aglari_proje\llm-halusinasyon-tespiti\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\senad\.cache\huggingface\hub\models--Helsinki-NLP--opus-mt-tc-big-en-tr. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\sinir_aglari_proje\llm-halusinasyon-tespiti\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\senad\.cache\huggingface\hub. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  question_en -> question_tr: 476 benzersiz metin
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  knowledge_en -> knowledge_tr: 474 benzersiz metin
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  answer_en -> answer_tr: 920 benzersiz metin
+TR -> EN geri çeviri (sistemin Türkçe girdiyi işleme biçimi) ...
+C:\sinir_aglari_proje\llm-halusinasyon-tespiti\.venv\Lib\site-packages\huggingface_hub\file_download.py:150: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\senad\.cache\huggingface\hub\models--Helsinki-NLP--opus-mt-tc-big-tr-en. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  question_tr -> question_bt: 476 benzersiz metin
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  knowledge_tr -> knowledge_bt: 474 benzersiz metin
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=256) and `max_length`(=512) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+  answer_tr -> answer_bt: 920 benzersiz metin
+
+[genel_test_300] Türkçe girdide kararı değişen satır: 47 / 600
+[kontrollu_test] Türkçe girdide kararı değişen satır: 38 / 448
+
+=== Türkçe girdi (makine çevirisi -> M5) vs orijinal İngilizce ===
+          kume   n  metrik  ingilizce_orijinal  turkce_ceviri_ile    fark
+genel_test_300 600      f1              0.9983             0.9255 -0.0729
+genel_test_300 600     acc              0.9983             0.9200 -0.0783
+genel_test_300 600 roc_auc              0.9991             0.9837 -0.0154
+kontrollu_test 448      f1              0.9751             0.9266 -0.0484
+kontrollu_test 448     acc              0.9754             0.9219 -0.0536
+kontrollu_test 448 roc_auc              0.9905             0.9828 -0.0078
+
+Örnek (ilk satır):
+SORU   : Whitehorse, Yukon'da faaliyet gösteren havayolu şirketi 2012 yılında kaç yolcuyu idare etti?
+KAYNAK : Terminal, 2012 yılında 294.000 yolcuyu ele aldı ve bu da 2002'den bu yana yolcu trafiğinde %94'lük bir artışı temsil ediyor. Ana üssü Erik Nielsen Whitehorse Uluslararası Havaalanı'dır.
+YANIT  : 294,000 | etiket: 0 | halüsinasyon olasılığı: 0.001
+[15:46:49]     TAMAM | 15.8 dk
+[15:46:49] --- 9/14: Görevler arası genelleme
+
+== M5_cross_qa+summarization | microsoft/deberta-v3-base | eğitim=7500 doğrulama=4002 | yalnız-yanıt=False | max_len=384 | batch=4x8=32 | lr=2e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                
+{'loss': '5.557', 'grad_norm': '7.103', 'learning_rate': '1.043e-05', 'epoch': '0.2133'}
+
+                                                 
+{'loss': '4.54', 'grad_norm': '44.36', 'learning_rate': '1.995e-05', 'epoch': '0.4267'}
+
+                                                 
+{'loss': '2.213', 'grad_norm': '7.554', 'learning_rate': '1.879e-05', 'epoch': '0.64'}
+
+                                                 
+{'loss': '1.504', 'grad_norm': '14.61', 'learning_rate': '1.761e-05', 'epoch': '0.8533'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1129', 'eval_f1': '0.9594', 'eval_acc': '0.9595', 'eval_runtime': '37.34', 'eval_samples_per_second': '107.2', 'eval_steps_per_second': '13.42', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '1.349', 'grad_norm': '66.73', 'learning_rate': '1.643e-05', 'epoch': '1.064'}
+
+                                                 
+{'loss': '0.9053', 'grad_norm': '199', 'learning_rate': '1.525e-05', 'epoch': '1.277'}
+
+                                                 
+{'loss': '1.128', 'grad_norm': '36.84', 'learning_rate': '1.407e-05', 'epoch': '1.491'}
+
+                                                 
+{'loss': '0.7113', 'grad_norm': '61.73', 'learning_rate': '1.291e-05', 'epoch': '1.704'}
+
+                                                 
+{'loss': '0.8486', 'grad_norm': '12.91', 'learning_rate': '1.173e-05', 'epoch': '1.917'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1003', 'eval_f1': '0.9779', 'eval_acc': '0.978', 'eval_runtime': '78.68', 'eval_samples_per_second': '50.87', 'eval_steps_per_second': '6.368', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.5338', 'grad_norm': '36.72', 'learning_rate': '1.054e-05', 'epoch': '2.128'}
+
+                                                 
+{'loss': '0.5084', 'grad_norm': '10.69', 'learning_rate': '9.385e-06', 'epoch': '2.341'}
+
+                                                 
+{'loss': '0.5741', 'grad_norm': '86.35', 'learning_rate': '8.203e-06', 'epoch': '2.555'}
+
+                                                 
+{'loss': '0.5895', 'grad_norm': '12.25', 'learning_rate': '7.021e-06', 'epoch': '2.768'}
+
+                                                 
+{'loss': '0.4346', 'grad_norm': '0.8245', 'learning_rate': '5.839e-06', 'epoch': '2.981'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1074', 'eval_f1': '0.9804', 'eval_acc': '0.9805', 'eval_runtime': '84.58', 'eval_samples_per_second': '47.31', 'eval_steps_per_second': '5.923', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.4594', 'grad_norm': '0.09546', 'learning_rate': '4.657e-06', 'epoch': '3.192'}
+
+                                                 
+{'loss': '0.4388', 'grad_norm': '0.2702', 'learning_rate': '3.475e-06', 'epoch': '3.405'}
+
+                                                 
+{'loss': '0.3125', 'grad_norm': '0.5057', 'learning_rate': '2.293e-06', 'epoch': '3.619'}
+
+                                                 
+{'loss': '0.2939', 'grad_norm': '0.09994', 'learning_rate': '1.111e-06', 'epoch': '3.832'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1119', 'eval_f1': '0.9814', 'eval_acc': '0.9815', 'eval_runtime': '89.14', 'eval_samples_per_second': '44.9', 'eval_steps_per_second': '5.62', 'epoch': '4'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'train_runtime': '2886', 'train_samples_per_second': '10.4', 'train_steps_per_second': '0.326', 'train_loss': '1.233', 'epoch': '4'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.112902 0.959358  0.959520
+   2.0   0.100340 0.977878  0.978011
+   3.0   0.107382 0.980441  0.980510
+   4.0   0.111887 0.981426  0.981509
+
+  M5_cross     dialogue_test        F1=0.6791  Acc=0.5779  ROC-AUC=0.6861  PR-AUC=0.6748
+
+  M5_cross     dialogue_ctrl        F1=0.6660  Acc=0.5640  ROC-AUC=0.6309  PR-AUC=0.6044
+en iyi doğrulama F1=0.9814 (epoch 4.0) | süre 49.8 dk | en yüksek GPU bellek 4.82 GB
+[16:37:27]     TAMAM | 50.6 dk
+[16:37:27] --- 10/14: M2 BiLSTM + M3 bi-encoder - 3 görev
+
+== M2 BiLSTM | qa | sözlük=30002 | eğitim=13986 doğrulama=3002
+  epoch  1 | eğitim kaybı 0.1392 | doğrulama kaybı 0.1845 | doğrulama F1 0.9373
+  epoch  2 | eğitim kaybı 0.1016 | doğrulama kaybı 0.4558 | doğrulama F1 0.8649
+  epoch  3 | eğitim kaybı 0.0905 | doğrulama kaybı 0.5833 | doğrulama F1 0.8653
+  epoch  4 | eğitim kaybı 0.0774 | doğrulama kaybı 0.5972 | doğrulama F1 0.8654
+  erken durdurma
+  M2           qa_test              F1=0.9401  Acc=0.9379  ROC-AUC=0.9848  PR-AUC=0.9853
+  M2           qa_ctrl              F1=0.8360  Acc=0.8371  ROC-AUC=0.8885  PR-AUC=0.9275
+
+== M2 BiLSTM | dialogue | sözlük=19360 | eğitim=14002 doğrulama=2980
+  epoch  1 | eğitim kaybı 0.5632 | doğrulama kaybı 0.4917 | doğrulama F1 0.7321
+  epoch  2 | eğitim kaybı 0.4752 | doğrulama kaybı 0.4514 | doğrulama F1 0.7543
+  epoch  3 | eğitim kaybı 0.4323 | doğrulama kaybı 0.4362 | doğrulama F1 0.7728
+  epoch  4 | eğitim kaybı 0.4034 | doğrulama kaybı 0.4211 | doğrulama F1 0.7803
+  epoch  5 | eğitim kaybı 0.3792 | doğrulama kaybı 0.4215 | doğrulama F1 0.7821
+  epoch  6 | eğitim kaybı 0.3509 | doğrulama kaybı 0.4154 | doğrulama F1 0.7883
+  epoch  7 | eğitim kaybı 0.3287 | doğrulama kaybı 0.4404 | doğrulama F1 0.7798
+  epoch  8 | eğitim kaybı 0.3112 | doğrulama kaybı 0.4176 | doğrulama F1 0.8045
+  epoch  9 | eğitim kaybı 0.2871 | doğrulama kaybı 0.4381 | doğrulama F1 0.7946
+  epoch 10 | eğitim kaybı 0.2665 | doğrulama kaybı 0.4706 | doğrulama F1 0.8027
+  epoch 11 | eğitim kaybı 0.2329 | doğrulama kaybı 0.4613 | doğrulama F1 0.8084
+  epoch 12 | eğitim kaybı 0.2212 | doğrulama kaybı 0.4804 | doğrulama F1 0.8141
+  epoch 13 | eğitim kaybı 0.2119 | doğrulama kaybı 0.5040 | doğrulama F1 0.8042
+  epoch 14 | eğitim kaybı 0.2012 | doğrulama kaybı 0.5121 | doğrulama F1 0.8096
+  epoch 15 | eğitim kaybı 0.1816 | doğrulama kaybı 0.5343 | doğrulama F1 0.8070
+  erken durdurma
+  M2           dialogue_test        F1=0.8193  Acc=0.8274  ROC-AUC=0.9108  PR-AUC=0.9225
+  M2           dialogue_ctrl        F1=0.7292  Acc=0.7531  ROC-AUC=0.8286  PR-AUC=0.8485
+
+== M2 BiLSTM | summarization | sözlük=30002 | eğitim=13998 doğrulama=3000
+  epoch  1 | eğitim kaybı 0.4164 | doğrulama kaybı 0.2583 | doğrulama F1 0.8900
+  epoch  2 | eğitim kaybı 0.2229 | doğrulama kaybı 0.2733 | doğrulama F1 0.8829
+  epoch  3 | eğitim kaybı 0.1679 | doğrulama kaybı 0.1766 | doğrulama F1 0.9395
+  epoch  4 | eğitim kaybı 0.1417 | doğrulama kaybı 0.1799 | doğrulama F1 0.9358
+  epoch  5 | eğitim kaybı 0.1082 | doğrulama kaybı 0.2133 | doğrulama F1 0.9267
+  epoch  6 | eğitim kaybı 0.0786 | doğrulama kaybı 0.1877 | doğrulama F1 0.9401
+  epoch  7 | eğitim kaybı 0.0603 | doğrulama kaybı 0.1878 | doğrulama F1 0.9434
+  epoch  8 | eğitim kaybı 0.0553 | doğrulama kaybı 0.2210 | doğrulama F1 0.9379
+[20:01:27] ======================================================================
+[20:01:27] Toplu çalıştırma başladı (14 adım)
+[20:01:27] --- 1/14: M4 BERT - QA
+[atlandı] M4_qa daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:01:41]     TAMAM | 0.2 dk
+[20:01:41] --- 2/14: M5-MNLI başlangıçlı DeBERTa - QA
+[atlandı] M5_mnli_qa daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:01:51]     TAMAM | 0.2 dk
+[20:01:51] --- 3/14: Sıfır-atış MNLI - 3 görev
+
+Etiketler: {0: 'entailment', 1: 'neutral', 2: 'contradiction'} | gerektirme sınıfı: 0
+[atlandı] sıfır-atış qa
+[atlandı] sıfır-atış dialogue
+[atlandı] sıfır-atış summarization
+[20:02:08]     TAMAM | 0.3 dk
+[20:02:08] --- 4/14: M5 - diyalog (kaydet)
+[atlandı] M5_dialogue daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:02:31]     TAMAM | 0.4 dk
+[20:02:31] --- 5/14: M6 - diyalog (kaydet)
+[atlandı] M6_dialogue daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:02:41]     TAMAM | 0.2 dk
+[20:02:41] --- 6/14: M5 - özetleme (kaydet)
+[atlandı] M5_summarization daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:02:51]     TAMAM | 0.2 dk
+[20:02:51] --- 7/14: M6 - özetleme (kaydet)
+[atlandı] M6_summarization daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:03:02]     TAMAM | 0.2 dk
+[20:03:02] --- 8/14: Türkçe deney
+Var olan çeviriler kullanılıyor: C:\sinir_aglari_proje\llm-halusinasyon-tespiti\results\turkce\qa_turkce.csv
+
+[genel_test_300] Türkçe girdide kararı değişen satır: 47 / 600
+[kontrollu_test] Türkçe girdide kararı değişen satır: 38 / 448
+
+=== Türkçe girdi (makine çevirisi -> M5) vs orijinal İngilizce ===
+          kume   n  metrik  ingilizce_orijinal  turkce_ceviri_ile    fark
+genel_test_300 600      f1              0.9983             0.9255 -0.0729
+genel_test_300 600     acc              0.9983             0.9200 -0.0783
+genel_test_300 600 roc_auc              0.9991             0.9837 -0.0154
+kontrollu_test 448      f1              0.9751             0.9266 -0.0484
+kontrollu_test 448     acc              0.9754             0.9219 -0.0536
+kontrollu_test 448 roc_auc              0.9905             0.9828 -0.0078
+
+Örnek (ilk satır):
+SORU   : Whitehorse, Yukon'da faaliyet gösteren havayolu şirketi 2012 yılında kaç yolcuyu idare etti?
+KAYNAK : Terminal, 2012 yılında 294.000 yolcuyu ele aldı ve bu da 2002'den bu yana yolcu trafiğinde %94'lük bir artışı temsil ediyor. Ana üssü Erik Nielsen Whitehorse Uluslararası Havaalanı'dır.
+YANIT  : 294,000 | etiket: 0 | halüsinasyon olasılığı: 0.001
+[20:03:24]     TAMAM | 0.4 dk
+[20:03:24] --- 9/14: Görevler arası genelleme
+[atlandı] M5_cross_qa+summarization daha önce tamamlanmış (yeniden çalıştırmak için results/preds içindeki dosyalarını silin)
+[20:03:34]     TAMAM | 0.2 dk
+[20:03:34] --- 10/14: M2 BiLSTM + M3 bi-encoder - 3 görev
+[atlandı] M2 qa
+[atlandı] M2 dialogue
+
+== M2 BiLSTM | summarization | sözlük=30002 | eğitim=13998 doğrulama=3000
+  epoch  1 | eğitim kaybı 0.4164 | doğrulama kaybı 0.2583 | doğrulama F1 0.8900
+  epoch  2 | eğitim kaybı 0.2229 | doğrulama kaybı 0.2733 | doğrulama F1 0.8829
+  epoch  3 | eğitim kaybı 0.1679 | doğrulama kaybı 0.1766 | doğrulama F1 0.9395
+  epoch  4 | eğitim kaybı 0.1417 | doğrulama kaybı 0.1799 | doğrulama F1 0.9358
+  epoch  5 | eğitim kaybı 0.1082 | doğrulama kaybı 0.2133 | doğrulama F1 0.9267
+  epoch  6 | eğitim kaybı 0.0786 | doğrulama kaybı 0.1877 | doğrulama F1 0.9401
+  epoch  7 | eğitim kaybı 0.0603 | doğrulama kaybı 0.1878 | doğrulama F1 0.9434
+  epoch  8 | eğitim kaybı 0.0553 | doğrulama kaybı 0.2210 | doğrulama F1 0.9379
+  epoch  9 | eğitim kaybı 0.0433 | doğrulama kaybı 0.2544 | doğrulama F1 0.9358
+  epoch 10 | eğitim kaybı 0.0340 | doğrulama kaybı 0.2413 | doğrulama F1 0.9351
+  erken durdurma
+  M2           summarization_test   F1=0.9438  Acc=0.9440  ROC-AUC=0.9860  PR-AUC=0.9872
+  M2           summarization_ctrl   F1=0.9299  Acc=0.9307  ROC-AUC=0.9817  PR-AUC=0.9822
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+== M3 bi-encoder | qa | sentence-transformers/all-MiniLM-L6-v2 (dondurulmuş) | eğitim=13986
+  en iyi doğrulama F1 0.9593 (16 epoch)
+  M3           qa_test              F1=0.9615  Acc=0.9622  ROC-AUC=0.9875  PR-AUC=0.9899
+  M3           qa_ctrl              F1=0.8165  Acc=0.8415  ROC-AUC=0.9100  PR-AUC=0.9319
+
+
+== M3 bi-encoder | dialogue | sentence-transformers/all-MiniLM-L6-v2 (dondurulmuş) | eğitim=14002
+  en iyi doğrulama F1 0.7519 (14 epoch)
+  M3           dialogue_test        F1=0.7539  Acc=0.7465  ROC-AUC=0.8307  PR-AUC=0.8340
+  M3           dialogue_ctrl        F1=0.6575  Acc=0.6537  ROC-AUC=0.7143  PR-AUC=0.7121
+
+
+== M3 bi-encoder | summarization | sentence-transformers/all-MiniLM-L6-v2 (dondurulmuş) | eğitim=13998
+  en iyi doğrulama F1 0.8192 (23 epoch)
+  M3           summarization_test   F1=0.8125  Acc=0.8120  ROC-AUC=0.8898  PR-AUC=0.8846
+  M3           summarization_ctrl   F1=0.7704  Acc=0.7737  ROC-AUC=0.8476  PR-AUC=0.8367
+[20:09:37]     TAMAM | 6.1 dk
+[20:09:37] --- 11/14: M5 - QA tohum 43
+
+== M5@s43_qa | microsoft/deberta-v3-base | eğitim=13986 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=43
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                 
+{'loss': '2.793', 'grad_norm': '6.085', 'learning_rate': '5.6e-06', 'epoch': '0.1144'}
+
+                                                  
+{'loss': '2.519', 'grad_norm': '11.65', 'learning_rate': '1.12e-05', 'epoch': '0.2287'}
+
+                                                  
+{'loss': '0.8147', 'grad_norm': '36.96', 'learning_rate': '1.669e-05', 'epoch': '0.3431'}
+
+                                                  
+{'loss': '0.3739', 'grad_norm': '5.31', 'learning_rate': '1.975e-05', 'epoch': '0.4574'}
+
+                                                  
+{'loss': '0.3684', 'grad_norm': '1.856', 'learning_rate': '1.911e-05', 'epoch': '0.5718'}
+
+                                                  
+{'loss': '0.3239', 'grad_norm': '0.1654', 'learning_rate': '1.848e-05', 'epoch': '0.6861'}
+
+                                                  
+{'loss': '0.3534', 'grad_norm': '0.4382', 'learning_rate': '1.784e-05', 'epoch': '0.8005'}
+
+                                                  
+{'loss': '0.1275', 'grad_norm': '0.09014', 'learning_rate': '1.721e-05', 'epoch': '0.9148'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.04018', 'eval_f1': '0.993', 'eval_acc': '0.993', 'eval_runtime': '22.17', 'eval_samples_per_second': '135.4', 'eval_steps_per_second': '8.479', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.2739', 'grad_norm': '5.242', 'learning_rate': '1.658e-05', 'epoch': '1.027'}
+
+                                                  
+{'loss': '0.17', 'grad_norm': '15.95', 'learning_rate': '1.594e-05', 'epoch': '1.142'}
+
+                                                  
+{'loss': '0.1788', 'grad_norm': '0.3184', 'learning_rate': '1.532e-05', 'epoch': '1.256'}
+
+                                                  
+{'loss': '0.1397', 'grad_norm': '0.07272', 'learning_rate': '1.469e-05', 'epoch': '1.37'}
+
+                                                  
+{'loss': '0.1961', 'grad_norm': '0.5678', 'learning_rate': '1.405e-05', 'epoch': '1.485'}
+
+                                                  
+{'loss': '0.14', 'grad_norm': '14.22', 'learning_rate': '1.342e-05', 'epoch': '1.599'}
+
+                                                  
+{'loss': '0.1383', 'grad_norm': '0.1115', 'learning_rate': '1.278e-05', 'epoch': '1.714'}
+
+                                                  
+{'loss': '0.1731', 'grad_norm': '0.09889', 'learning_rate': '1.215e-05', 'epoch': '1.828'}
+
+                                                  
+{'loss': '0.1207', 'grad_norm': '22.57', 'learning_rate': '1.152e-05', 'epoch': '1.942'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.03094', 'eval_f1': '0.9953', 'eval_acc': '0.9953', 'eval_runtime': '22.91', 'eval_samples_per_second': '131', 'eval_steps_per_second': '8.207', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.1015', 'grad_norm': '0.05319', 'learning_rate': '1.088e-05', 'epoch': '2.055'}
+
+                                                  
+{'loss': '0.129', 'grad_norm': '0.1109', 'learning_rate': '1.025e-05', 'epoch': '2.169'}
+
+                                                   
+{'loss': '0.05486', 'grad_norm': '0.07314', 'learning_rate': '9.613e-06', 'epoch': '2.284'}
+
+                                                   
+{'loss': '0.08905', 'grad_norm': '0.02835', 'learning_rate': '8.979e-06', 'epoch': '2.398'}
+
+                                                   
+{'loss': '0.1426', 'grad_norm': '0.02218', 'learning_rate': '8.345e-06', 'epoch': '2.512'}
+
+                                                   
+{'loss': '0.07757', 'grad_norm': '0.02826', 'learning_rate': '7.711e-06', 'epoch': '2.627'}
+
+                                                   
+{'loss': '0.06499', 'grad_norm': '0.04968', 'learning_rate': '7.077e-06', 'epoch': '2.741'}
+
+                                                   
+{'loss': '0.04498', 'grad_norm': '0.06278', 'learning_rate': '6.443e-06', 'epoch': '2.855'}
+
+                                                   
+{'loss': '0.1534', 'grad_norm': '5.124', 'learning_rate': '5.808e-06', 'epoch': '2.97'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.02487', 'eval_f1': '0.996', 'eval_acc': '0.996', 'eval_runtime': '25.06', 'eval_samples_per_second': '119.8', 'eval_steps_per_second': '7.501', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'loss': '0.09918', 'grad_norm': '5.783', 'learning_rate': '5.174e-06', 'epoch': '3.082'}
+
+                                                   
+{'loss': '0.001604', 'grad_norm': '0.0372', 'learning_rate': '4.54e-06', 'epoch': '3.197'}
+
+                                                   
+{'loss': '0.06129', 'grad_norm': '0.03998', 'learning_rate': '3.906e-06', 'epoch': '3.311'}
+
+                                                   
+{'loss': '0.06786', 'grad_norm': '0.03272', 'learning_rate': '3.272e-06', 'epoch': '3.425'}
+
+                                                   
+{'loss': '0.07268', 'grad_norm': '5.324', 'learning_rate': '2.638e-06', 'epoch': '3.54'}
+
+                                                   
+{'loss': '0.0791', 'grad_norm': '0.03462', 'learning_rate': '2.004e-06', 'epoch': '3.654'}
+
+                                                   
+{'loss': '0.04136', 'grad_norm': '0.04275', 'learning_rate': '1.37e-06', 'epoch': '3.768'}
+
+                                                   
+{'loss': '0.06175', 'grad_norm': '0.03342', 'learning_rate': '7.356e-07', 'epoch': '3.883'}
+
+                                                   
+{'loss': '0.05659', 'grad_norm': '0.04235', 'learning_rate': '1.015e-07', 'epoch': '3.997'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.02468', 'eval_f1': '0.9963', 'eval_acc': '0.9963', 'eval_runtime': '23.55', 'eval_samples_per_second': '127.5', 'eval_steps_per_second': '7.982', 'epoch': '4'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'train_runtime': '1003', 'train_samples_per_second': '55.76', 'train_steps_per_second': '1.746', 'train_loss': '0.3026', 'epoch': '4'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.040182 0.992965  0.993005
+   2.0   0.030935 0.995318  0.995336
+   3.0   0.024871 0.995989  0.996003
+   4.0   0.024683 0.996325  0.996336
+
+  M5@s43       qa_test              F1=0.9960  Acc=0.9960  ROC-AUC=0.9988  PR-AUC=0.9992
+
+  M5@s43       qa_ctrl              F1=0.9842  Acc=0.9844  ROC-AUC=0.9896  PR-AUC=0.9939
+en iyi doğrulama F1=0.9963 (epoch 4.0) | süre 17.0 dk | en yüksek GPU bellek 5.13 GB
+[20:26:52]     TAMAM | 17.3 dk
+[20:26:52] --- 12/14: M5 - QA tohum 44
+
+== M5@s44_qa | microsoft/deberta-v3-base | eğitim=13986 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=44
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                 
+{'loss': '2.762', 'grad_norm': '4.812', 'learning_rate': '5.6e-06', 'epoch': '0.1144'}
+
+                                                  
+{'loss': '2.061', 'grad_norm': '8.909', 'learning_rate': '1.12e-05', 'epoch': '0.2287'}
+
+                                                  
+{'loss': '0.6338', 'grad_norm': '6.84', 'learning_rate': '1.68e-05', 'epoch': '0.3431'}
+
+                                                  
+{'loss': '0.4404', 'grad_norm': '5.237', 'learning_rate': '1.973e-05', 'epoch': '0.4574'}
+
+                                                  
+{'loss': '0.4379', 'grad_norm': '67.53', 'learning_rate': '1.91e-05', 'epoch': '0.5718'}
+
+                                                  
+{'loss': '0.3887', 'grad_norm': '13.51', 'learning_rate': '1.848e-05', 'epoch': '0.6861'}
+
+                                                  
+{'loss': '0.3623', 'grad_norm': '0.4024', 'learning_rate': '1.784e-05', 'epoch': '0.8005'}
+
+                                                  
+{'loss': '0.2709', 'grad_norm': '0.2212', 'learning_rate': '1.722e-05', 'epoch': '0.9148'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.05525', 'eval_f1': '0.9889', 'eval_acc': '0.989', 'eval_runtime': '22.81', 'eval_samples_per_second': '131.6', 'eval_steps_per_second': '8.243', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.217', 'grad_norm': '0.1567', 'learning_rate': '1.659e-05', 'epoch': '1.027'}
+
+                                                  
+{'loss': '0.2804', 'grad_norm': '0.6119', 'learning_rate': '1.595e-05', 'epoch': '1.142'}
+
+                                                  
+{'loss': '0.284', 'grad_norm': '0.1961', 'learning_rate': '1.532e-05', 'epoch': '1.256'}
+
+                                                  
+{'loss': '0.2574', 'grad_norm': '15.29', 'learning_rate': '1.469e-05', 'epoch': '1.37'}
+
+                                                  
+{'loss': '0.1517', 'grad_norm': '41.67', 'learning_rate': '1.405e-05', 'epoch': '1.485'}
+
+                                                  
+{'loss': '0.2207', 'grad_norm': '0.1284', 'learning_rate': '1.342e-05', 'epoch': '1.599'}
+
+                                                  
+{'loss': '0.138', 'grad_norm': '4.59', 'learning_rate': '1.278e-05', 'epoch': '1.714'}
+
+                                                  
+{'loss': '0.1967', 'grad_norm': '0.3796', 'learning_rate': '1.215e-05', 'epoch': '1.828'}
+
+                                                  
+{'loss': '0.1478', 'grad_norm': '0.1165', 'learning_rate': '1.152e-05', 'epoch': '1.942'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                  
+
+
+                                                 
+[A{'eval_loss': '0.04224', 'eval_f1': '0.9926', 'eval_acc': '0.9927', 'eval_runtime': '22.49', 'eval_samples_per_second': '133.5', 'eval_steps_per_second': '8.36', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                  
+{'loss': '0.1588', 'grad_norm': '73.44', 'learning_rate': '1.088e-05', 'epoch': '2.055'}
+
+                                                  
+{'loss': '0.1092', 'grad_norm': '0.09004', 'learning_rate': '1.025e-05', 'epoch': '2.169'}
+
+                                                   
+{'loss': '0.1532', 'grad_norm': '4.861', 'learning_rate': '9.613e-06', 'epoch': '2.284'}
+
+                                                   
+{'loss': '0.07279', 'grad_norm': '0.1189', 'learning_rate': '8.979e-06', 'epoch': '2.398'}
+
+                                                   
+{'loss': '0.07497', 'grad_norm': '0.1439', 'learning_rate': '8.345e-06', 'epoch': '2.512'}
+
+                                                   
+{'loss': '0.1857', 'grad_norm': '0.06938', 'learning_rate': '7.711e-06', 'epoch': '2.627'}
+
+                                                   
+{'loss': '0.0826', 'grad_norm': '0.1101', 'learning_rate': '7.077e-06', 'epoch': '2.741'}
+
+                                                   
+{'loss': '0.1076', 'grad_norm': '4.913', 'learning_rate': '6.443e-06', 'epoch': '2.855'}
+
+                                                   
+{'loss': '0.1696', 'grad_norm': '6.328', 'learning_rate': '5.808e-06', 'epoch': '2.97'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.0246', 'eval_f1': '0.9957', 'eval_acc': '0.9957', 'eval_runtime': '22.58', 'eval_samples_per_second': '133', 'eval_steps_per_second': '8.326', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'loss': '0.1166', 'grad_norm': '5.242', 'learning_rate': '5.174e-06', 'epoch': '3.082'}
+
+                                                   
+{'loss': '0.05397', 'grad_norm': '4.935', 'learning_rate': '4.54e-06', 'epoch': '3.197'}
+
+                                                   
+{'loss': '0.1076', 'grad_norm': '0.3589', 'learning_rate': '3.906e-06', 'epoch': '3.311'}
+
+                                                   
+{'loss': '0.03626', 'grad_norm': '0.0775', 'learning_rate': '3.272e-06', 'epoch': '3.425'}
+
+                                                   
+{'loss': '0.1006', 'grad_norm': '0.06962', 'learning_rate': '2.638e-06', 'epoch': '3.54'}
+
+                                                   
+{'loss': '0.07534', 'grad_norm': '0.0451', 'learning_rate': '2.004e-06', 'epoch': '3.654'}
+
+                                                   
+{'loss': '0.0792', 'grad_norm': '0.06312', 'learning_rate': '1.37e-06', 'epoch': '3.768'}
+
+                                                   
+{'loss': '0.02304', 'grad_norm': '0.05934', 'learning_rate': '7.356e-07', 'epoch': '3.883'}
+
+                                                   
+{'loss': '0.0932', 'grad_norm': '0.04907', 'learning_rate': '1.015e-07', 'epoch': '3.997'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                   
+
+
+                                                 
+[A{'eval_loss': '0.03037', 'eval_f1': '0.9953', 'eval_acc': '0.9953', 'eval_runtime': '22.2', 'eval_samples_per_second': '135.2', 'eval_steps_per_second': '8.469', 'epoch': '4'}
+
+
+
+                                                 [A
+
+
+
+                                                   
+{'train_runtime': '983.2', 'train_samples_per_second': '56.9', 'train_steps_per_second': '1.782', 'train_loss': '0.3154', 'epoch': '4'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.055246 0.988945  0.989007
+   2.0   0.042235 0.992617  0.992672
+   3.0   0.024603 0.995659  0.995670
+   4.0   0.030372 0.995318  0.995336
+
+  M5@s44       qa_test              F1=0.9960  Acc=0.9960  ROC-AUC=0.9992  PR-AUC=0.9995
+
+  M5@s44       qa_ctrl              F1=0.9821  Acc=0.9821  ROC-AUC=0.9938  PR-AUC=0.9960
+en iyi doğrulama F1=0.9957 (epoch 3.0) | süre 16.7 dk | en yüksek GPU bellek 5.13 GB
+[20:43:49]     TAMAM | 17.0 dk
+[20:43:49] --- 13/14: Öğrenme oranı ablasyonu
+
+== abl_lr1e-05_qa | microsoft/deberta-v3-base | eğitim=6000 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=1e-05 | tohum=42
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                
+{'loss': '2.776', 'grad_norm': '3.615', 'learning_rate': '6.533e-06', 'epoch': '0.2667'}
+
+                                                 
+{'loss': '2.637', 'grad_norm': '12.33', 'learning_rate': '9.66e-06', 'epoch': '0.5333'}
+
+                                                 
+{'loss': '0.7928', 'grad_norm': '2.202', 'learning_rate': '8.951e-06', 'epoch': '0.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.1298', 'eval_f1': '0.9745', 'eval_acc': '0.975', 'eval_runtime': '22.41', 'eval_samples_per_second': '133.9', 'eval_steps_per_second': '8.388', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.3396', 'grad_norm': '0.5646', 'learning_rate': '8.213e-06', 'epoch': '1.064'}
+
+                                                 
+{'loss': '0.2814', 'grad_norm': '6.952', 'learning_rate': '7.489e-06', 'epoch': '1.331'}
+
+                                                 
+{'loss': '0.3906', 'grad_norm': '4.794', 'learning_rate': '6.75e-06', 'epoch': '1.597'}
+
+                                                 
+{'loss': '0.3161', 'grad_norm': '0.2245', 'learning_rate': '6.012e-06', 'epoch': '1.864'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.07082', 'eval_f1': '0.9869', 'eval_acc': '0.987', 'eval_runtime': '22.3', 'eval_samples_per_second': '134.6', 'eval_steps_per_second': '8.43', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.1398', 'grad_norm': '0.1176', 'learning_rate': '5.273e-06', 'epoch': '2.128'}
+
+                                                 
+{'loss': '0.1549', 'grad_norm': '5.9', 'learning_rate': '4.535e-06', 'epoch': '2.395'}
+
+                                                 
+{'loss': '0.1187', 'grad_norm': '0.1539', 'learning_rate': '3.796e-06', 'epoch': '2.661'}
+
+                                                 
+{'loss': '0.1799', 'grad_norm': '6.439', 'learning_rate': '3.058e-06', 'epoch': '2.928'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.05258', 'eval_f1': '0.9916', 'eval_acc': '0.9917', 'eval_runtime': '22.52', 'eval_samples_per_second': '133.3', 'eval_steps_per_second': '8.348', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.1365', 'grad_norm': '0.2157', 'learning_rate': '2.319e-06', 'epoch': '3.192'}
+
+                                                 
+{'loss': '0.09508', 'grad_norm': '0.09297', 'learning_rate': '1.581e-06', 'epoch': '3.459'}
+
+                                                 
+{'loss': '0.1155', 'grad_norm': '41.9', 'learning_rate': '8.419e-07', 'epoch': '3.725'}
+
+                                                 
+{'loss': '0.1153', 'grad_norm': '0.08489', 'learning_rate': '1.182e-07', 'epoch': '3.992'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+
+
+                                                 
+[A{'eval_loss': '0.05123', 'eval_f1': '0.9923', 'eval_acc': '0.9923', 'eval_runtime': '22.48', 'eval_samples_per_second': '133.5', 'eval_steps_per_second': '8.363', 'epoch': '4'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'train_runtime': '496.9', 'train_samples_per_second': '48.3', 'train_steps_per_second': '1.513', 'train_loss': '0.5711', 'epoch': '4'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.129820 0.974481  0.975017
+   2.0   0.070824 0.986855  0.987009
+   3.0   0.052575 0.991619  0.991672
+   4.0   0.051234 0.992295  0.992338
+en iyi doğrulama F1=0.9923 (epoch 4.0) | süre 8.4 dk | en yüksek GPU bellek 5.14 GB
+
+== abl_lr2e-05_qa | microsoft/deberta-v3-base | eğitim=6000 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=2e-05 | tohum=42
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                
+{'loss': '2.773', 'grad_norm': '3.396', 'learning_rate': '1.307e-05', 'epoch': '0.2667'}
+
+                                                 
+{'loss': '1.635', 'grad_norm': '4.135', 'learning_rate': '1.938e-05', 'epoch': '0.5333'}
+
+                                                 
+{'loss': '0.3993', 'grad_norm': '0.2532', 'learning_rate': '1.79e-05', 'epoch': '0.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.08446', 'eval_f1': '0.9852', 'eval_acc': '0.9853', 'eval_runtime': '23.07', 'eval_samples_per_second': '130.1', 'eval_steps_per_second': '8.148', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.2029', 'grad_norm': '0.1485', 'learning_rate': '1.643e-05', 'epoch': '1.064'}
+
+                                                 
+{'loss': '0.1769', 'grad_norm': '10.94', 'learning_rate': '1.498e-05', 'epoch': '1.331'}
+
+                                                 
+{'loss': '0.2947', 'grad_norm': '19.31', 'learning_rate': '1.35e-05', 'epoch': '1.597'}
+
+                                                 
+{'loss': '0.2376', 'grad_norm': '0.08849', 'learning_rate': '1.202e-05', 'epoch': '1.864'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.05956', 'eval_f1': '0.9899', 'eval_acc': '0.99', 'eval_runtime': '22.53', 'eval_samples_per_second': '133.2', 'eval_steps_per_second': '8.344', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.1099', 'grad_norm': '0.07257', 'learning_rate': '1.055e-05', 'epoch': '2.128'}
+
+                                                 
+{'loss': '0.1201', 'grad_norm': '4.964', 'learning_rate': '9.099e-06', 'epoch': '2.395'}
+
+                                                 
+{'loss': '0.1082', 'grad_norm': '0.08505', 'learning_rate': '7.622e-06', 'epoch': '2.661'}
+
+                                                 
+{'loss': '0.1003', 'grad_norm': '40.67', 'learning_rate': '6.145e-06', 'epoch': '2.928'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.04988', 'eval_f1': '0.9919', 'eval_acc': '0.992', 'eval_runtime': '23.07', 'eval_samples_per_second': '130.2', 'eval_steps_per_second': '8.151', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.0899', 'grad_norm': '0.06451', 'learning_rate': '4.668e-06', 'epoch': '3.192'}
+
+                                                 
+{'loss': '0.01506', 'grad_norm': '0.0323', 'learning_rate': '3.191e-06', 'epoch': '3.459'}
+
+                                                 
+{'loss': '0.05577', 'grad_norm': '0.05291', 'learning_rate': '1.713e-06', 'epoch': '3.725'}
+
+                                                 
+{'loss': '0.07469', 'grad_norm': '0.0351', 'learning_rate': '2.363e-07', 'epoch': '3.992'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.03964', 'eval_f1': '0.9943', 'eval_acc': '0.9943', 'eval_runtime': '23.22', 'eval_samples_per_second': '129.3', 'eval_steps_per_second': '8.096', 'epoch': '4'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'train_runtime': '507.4', 'train_samples_per_second': '47.3', 'train_steps_per_second': '1.482', 'train_loss': '0.4251', 'epoch': '4'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.084459 0.985155  0.985343
+   2.0   0.059563 0.989919  0.990007
+   3.0   0.049883 0.991946  0.992005
+   4.0   0.039636 0.994312  0.994337
+en iyi doğrulama F1=0.9943 (epoch 4.0) | süre 8.5 dk | en yüksek GPU bellek 5.14 GB
+
+== abl_lr3e-05_qa | microsoft/deberta-v3-base | eğitim=6000 doğrulama=3002 | yalnız-yanıt=False | max_len=256 | batch=8x4=32 | lr=3e-05 | tohum=42
+
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 2, 'bos_token_id': 1}.
+
+                                                
+{'loss': '2.766', 'grad_norm': '3.974', 'learning_rate': '1.96e-05', 'epoch': '0.2667'}
+
+                                                 
+{'loss': '1.23', 'grad_norm': '1.036', 'learning_rate': '2.907e-05', 'epoch': '0.5333'}
+
+                                                 
+{'loss': '0.3314', 'grad_norm': '0.3805', 'learning_rate': '2.69e-05', 'epoch': '0.8'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.0774', 'eval_f1': '0.9865', 'eval_acc': '0.9867', 'eval_runtime': '22.3', 'eval_samples_per_second': '134.6', 'eval_steps_per_second': '8.43', 'epoch': '1'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.1907', 'grad_norm': '0.06521', 'learning_rate': '2.468e-05', 'epoch': '1.064'}
+
+                                                 
+{'loss': '0.1708', 'grad_norm': '4.906', 'learning_rate': '2.251e-05', 'epoch': '1.331'}
+
+                                                 
+{'loss': '0.2454', 'grad_norm': '4.855', 'learning_rate': '2.03e-05', 'epoch': '1.597'}
+
+                                                 
+{'loss': '0.1877', 'grad_norm': '0.1111', 'learning_rate': '1.808e-05', 'epoch': '1.864'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.04402', 'eval_f1': '0.9923', 'eval_acc': '0.9923', 'eval_runtime': '22.51', 'eval_samples_per_second': '133.3', 'eval_steps_per_second': '8.351', 'epoch': '2'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'loss': '0.1042', 'grad_norm': '0.06205', 'learning_rate': '1.586e-05', 'epoch': '2.128'}
+
+                                                 
+{'loss': '0.09061', 'grad_norm': '5.054', 'learning_rate': '1.365e-05', 'epoch': '2.395'}
+
+                                                 
+{'loss': '0.103', 'grad_norm': '127.5', 'learning_rate': '1.143e-05', 'epoch': '2.661'}
+
+                                                 
+{'loss': '0.08776', 'grad_norm': '0.06426', 'learning_rate': '9.217e-06', 'epoch': '2.928'}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                 
+[A
+                                                 
+{'eval_loss': '0.04487', 'eval_f1': '0.9923', 'eval_acc': '0.9923', 'eval_runtime': '22.59', 'eval_samples_per_second': '132.9', 'eval_steps_per_second': '8.323', 'epoch': '3'}
+
+
+
+                                                 [A
+
+
+
+                                                 
+{'train_runtime': '371.9', 'train_samples_per_second': '48.4', 'train_steps_per_second': '1.517', 'train_loss': '0.4927', 'epoch': '3'}
+
+ epoch  eval_loss  eval_f1  eval_acc
+   1.0   0.077404 0.986505  0.986676
+   2.0   0.044020 0.992284  0.992338
+   3.0   0.044872 0.992284  0.992338
+en iyi doğrulama F1=0.9923 (epoch 2.0) | süre 6.3 dk | en yüksek GPU bellek 5.14 GB
+[21:07:16]     TAMAM | 23.4 dk
+[21:07:16] --- 14/14: Analiz
+=== F1 (test = genel test, ctrl = uzunluk-kontrollü test) ===
+             qa_test  qa_ctrl  dialogue_test  dialogue_ctrl  summarization_test  summarization_ctrl
+model                                                                                              
+M0            0.9496   0.7273         0.6018         0.3759              0.7030              0.3636
+M1a           0.9273   0.7254         0.8018         0.6930              0.8899              0.8263
+M1b           0.6494   0.6005         0.6879         0.5501              0.6144              0.5603
+M2            0.9401   0.8360         0.8193         0.7292              0.9438              0.9299
+M3            0.9615   0.8165         0.7539         0.6575              0.8125              0.7704
+M4            0.9917   0.9658            NaN            NaN                 NaN                 NaN
+M5_zeroshot   0.6444   0.6586         0.6941         0.6931              0.6796              0.6868
+M5            0.9953   0.9751         0.8931         0.8286              0.9700              0.9591
+M5_mnli       0.9967   0.9819            NaN            NaN                 NaN                 NaN
+M6            0.9809   0.8894         0.8538         0.7583              0.9692              0.9597
+M5_cross         NaN      NaN         0.6791         0.6660                 NaN                 NaN
+
+=== Eğitim özeti ===
+                      tag                             base_model batch      lr  max_len  n_train  epochs_run  best_epoch  best_val_f1  minutes  peak_gpu_gb
+                    M5_qa              microsoft/deberta-v3-base  16x2 0.00002    256.0    13986         3.0         2.0     0.996330     32.6         7.23
+                    M6_qa              microsoft/deberta-v3-base   8x4 0.00002    256.0    13986         3.0         2.0     0.978334     12.4         3.62
+                    M4_qa                      bert-base-uncased   8x4 0.00002    256.0    13986         3.0         2.0     0.991281     24.5         2.70
+               M5_mnli_qa      MoritzLaurer/DeBERTa-v3-base-mnli   8x4 0.00002    256.0    13986         3.0         2.0     0.996325     42.8         5.14
+              M5_dialogue              microsoft/deberta-v3-base   8x4 0.00002    256.0    14002         3.0         2.0     0.898571     25.7         5.15
+              M6_dialogue              microsoft/deberta-v3-base   8x4 0.00002    256.0    14002         3.0         2.0     0.846046     38.4         3.90
+         M5_summarization              microsoft/deberta-v3-base  2x16 0.00002    512.0     4000         4.0         4.0     0.965105     47.2         4.37
+         M6_summarization              microsoft/deberta-v3-base   8x4 0.00002    512.0     4000         3.0         2.0     0.963403     10.3         4.02
+M5_cross_qa+summarization              microsoft/deberta-v3-base   4x8 0.00002    384.0     7500         4.0         4.0     0.981426     49.8         4.82
+                    M2_qa                      BiLSTM (sıfırdan)    64 0.00100      NaN    13986         4.0         1.0     0.937339      3.8         0.32
+              M2_dialogue                      BiLSTM (sıfırdan)    64 0.00100      NaN    14002        15.0        12.0     0.814141     12.5         0.32
+         M2_summarization                      BiLSTM (sıfırdan)    64 0.00100      NaN    13998        10.0         7.0     0.943384      4.9         1.09
+                    M3_qa sentence-transformers/all-MiniLM-L6-v2   256 0.00100      NaN    13986        16.0        10.0     0.959350      0.2         1.09
+              M3_dialogue sentence-transformers/all-MiniLM-L6-v2   256 0.00100      NaN    14002        14.0         8.0     0.751870      0.2         1.09
+         M3_summarization sentence-transformers/all-MiniLM-L6-v2   256 0.00100      NaN    13998        23.0        17.0     0.819166      0.5         1.09
+                M5@s43_qa              microsoft/deberta-v3-base   8x4 0.00002    256.0    13986         4.0         4.0     0.996325     17.0         5.13
+                M5@s44_qa              microsoft/deberta-v3-base   8x4 0.00002    256.0    13986         4.0         3.0     0.995659     16.7         5.13
+           abl_lr1e-05_qa              microsoft/deberta-v3-base   8x4 0.00001    256.0     6000         4.0         4.0     0.992295      8.4         5.14
+           abl_lr2e-05_qa              microsoft/deberta-v3-base   8x4 0.00002    256.0     6000         4.0         4.0     0.994312      8.5         5.14
+           abl_lr3e-05_qa              microsoft/deberta-v3-base   8x4 0.00003    256.0     6000         3.0         2.0     0.992284      6.3         5.14
+
+=== McNemar (A = M5) ===
+              eval  A           B  A_dogru_B_yanlis  A_yanlis_B_dogru daha_iyi         p  anlamli
+           qa_test M5          M0               140                 3       M5  8.74e-38     True
+           qa_test M5         M1a               204                 3       M5  1.44e-56     True
+           qa_test M5         M1b              1017                 4       M5 4.02e-297     True
+           qa_test M5          M2               174                 1       M5  7.35e-51     True
+           qa_test M5          M3               103                 3       M5  4.90e-27     True
+           qa_test M5          M4                17                 6       M5  3.47e-02     True
+           qa_test M5 M5_zeroshot              1017                10       M5 4.83e-286     True
+           qa_test M5     M5_mnli                 5                 9  M5_mnli  4.24e-01    False
+           qa_test M5          M6                44                 1       M5  2.61e-12     True
+           qa_ctrl M5          M0                96                 2       M5  3.06e-26     True
+           qa_ctrl M5         M1a                97                 2       M5  1.56e-26     True
+           qa_ctrl M5         M1b               165                 3       M5  4.23e-45     True
+           qa_ctrl M5          M2                63                 1       M5  7.05e-18     True
+           qa_ctrl M5          M3                62                 2       M5  2.26e-16     True
+           qa_ctrl M5          M4                 9                 5       M5  4.24e-01    False
+           qa_ctrl M5 M5_zeroshot               137                 7       M5  2.07e-32     True
+           qa_ctrl M5     M5_mnli                 3                 6  M5_mnli  5.08e-01    False
+           qa_ctrl M5          M6                35                 1       M5  1.08e-09     True
+     dialogue_test M5          M0               909               130       M5 1.94e-144     True
+     dialogue_test M5         M1a               409               135       M5  4.86e-33     True
+     dialogue_test M5         M1b               695               125       M5  1.46e-96     True
+     dialogue_test M5          M2               339               128       M5  4.47e-23     True
+     dialogue_test M5          M3               608               153       M5  5.78e-65     True
+     dialogue_test M5 M5_zeroshot              1099               183       M5 1.55e-159     True
+     dialogue_test M5          M6               209                99       M5  3.45e-10     True
+     dialogue_test M5    M5_cross              1147               183       M5 7.64e-171     True
+     dialogue_ctrl M5          M0               553                77       M5  1.00e-89     True
+     dialogue_ctrl M5         M1a               272                88       M5  5.48e-23     True
+     dialogue_ctrl M5         M1b               421                88       M5  4.26e-53     True
+     dialogue_ctrl M5          M2               216                89       M5  2.44e-13     True
+     dialogue_ctrl M5          M3               379               109       M5  5.58e-36     True
+     dialogue_ctrl M5 M5_zeroshot               507               146       M5  1.42e-47     True
+     dialogue_ctrl M5          M6               149                64       M5  5.47e-09     True
+     dialogue_ctrl M5    M5_cross               541               142       M5  1.07e-55     True
+summarization_test M5          M0               787                43       M5 5.36e-178     True
+summarization_test M5         M1a               289                53       M5  1.83e-40     True
+summarization_test M5         M1b              1090                43       M5 2.83e-263     True
+summarization_test M5          M2               133                55       M5  1.22e-08     True
+summarization_test M5          M3               523                49       M5 3.66e-101     True
+summarization_test M5 M5_zeroshot              1271                44       M5 9.00e-314     True
+summarization_test M5          M6                52                49       M5  8.42e-01    False
+summarization_ctrl M5          M0               126                 4       M5  1.72e-32     True
+summarization_ctrl M5         M1a                40                 6       M5  3.10e-07     True
+summarization_ctrl M5         M1b               106                 4       M5  9.24e-27     True
+summarization_ctrl M5          M2                16                 8       M5  1.52e-01    False
+summarization_ctrl M5          M3                58                 7       M5  4.27e-11     True
+summarization_ctrl M5 M5_zeroshot               111                 8       M5  2.54e-24     True
+summarization_ctrl M5          M6                 5                 5     eşit  1.00e+00    False
+
+=== Hedef kontrolleri (öneri formu) ===
+G3 [qa] genel test F1 = 0.9953  -> hedef >= 0,85: SAĞLANDI
+G4 [qa] kontrollü F1: M5 0.9751 - M0 0.7273 = +24.8 puan, McNemar p = 3.06e-26 -> SAĞLANDI
+G3 [dialogue] genel test F1 = 0.8931  -> hedef >= 0,85: SAĞLANDI
+G4 [dialogue] kontrollü F1: M5 0.8286 - M0 0.3759 = +45.3 puan, McNemar p = 1.00e-89 -> SAĞLANDI
+G3 [summarization] genel test F1 = 0.9700  -> hedef >= 0,85: SAĞLANDI
+G4 [summarization] kontrollü F1: M5 0.9591 - M0 0.3636 = +59.5 puan, McNemar p = 1.72e-32 -> SAĞLANDI
+
+=== Hata analizi M5 [qa]: 14 hata / 3012  (FP yanlış alarm = 5, FN kaçırılan halüsinasyon = 9)
+Yanıt uzunluğuna (kelime) göre doğruluk:
+       ornek  dogruluk
+alen                  
+1-2     1107    0.9955
+3-5      569    0.9877
+6-10     650    0.9985
+11-20    567    1.0000
+21-50    117    1.0000
+50+        2    0.5000
+
+=== Hata analizi M5 [dialogue]: 310 hata / 3018  (FP yanlış alarm = 96, FN kaçırılan halüsinasyon = 214)
+Yanıt uzunluğuna (kelime) göre doğruluk:
+       ornek  dogruluk
+alen                  
+1-2       54    0.9444
+3-5      146    0.8836
+6-10     563    0.8703
+11-20   1371    0.8833
+21-50    868    0.9355
+50+       16    0.9375
+
+=== Hata analizi M5 [summarization]: 90 hata / 3000  (FP yanlış alarm = 44, FN kaçırılan halüsinasyon = 46)
+Yanıt uzunluğuna (kelime) göre doğruluk:
+       ornek  dogruluk
+alen                  
+11-20     32    0.9375
+21-50   1254    0.9713
+50+     1714    0.9697
+
+100 hatalı örnek -> results/hata_analizi_100.csv
+hata_turu
+FN: halüsinasyon kaçırıldı    68
+FP: yanlış alarm              32
+otomatik_kategori
+kaynakta geçmeyen kelime/varlık    74
+sayı/tarih kaynakta yok            14
+diğer (elle bakılmalı)             12
+
+=== G5 Görevler arası genelleme (diyalog, eğitimde görülmedi) ===
+eval                       dialogue_ctrl  dialogue_test
+model                                                  
+M5                                0.8286         0.8931
+M5_cross                          0.6660         0.6791
+F1 düşüşü (M5 - M5_cross)         0.1626         0.2140
+
+=== M5 QA - 3 tohum: ortalama ± std ===
+            acc         precision          recall              f1         roc_auc          pr_auc        
+           mean     std      mean     std    mean     std    mean     std    mean     std    mean     std
+eval                                                                                                     
+qa_ctrl  0.9807  0.0046    0.9909  0.0045  0.9702  0.0093  0.9804  0.0048  0.9913  0.0022  0.9946  0.0012
+qa_test  0.9958  0.0004    0.9965  0.0010  0.9951  0.0014  0.9958  0.0004  0.9989  0.0002  0.9993  0.0001
+Not: tohum 42 mikro batch 16x2, diğerleri 8x4 ile eğitildi (etkin batch hepsinde 32).
+
+=== Öğrenme oranı ablasyonu (QA, 6.000 eğitim satırı, yalnız doğrulama) ===
+           tag      lr  n_train  epochs_run  best_epoch  best_val_f1  minutes
+abl_lr1e-05_qa 0.00001     6000         4.0         4.0     0.992295      8.4
+abl_lr2e-05_qa 0.00002     6000         4.0         4.0     0.994312      8.5
+abl_lr3e-05_qa 0.00003     6000         3.0         2.0     0.992284      6.3
+
+=== Türkçe girdi (makine çevirisi -> M5) vs orijinal İngilizce ===
+          kume   n  metrik  ingilizce_orijinal  turkce_ceviri_ile    fark
+genel_test_300 600      f1              0.9983             0.9255 -0.0729
+genel_test_300 600     acc              0.9983             0.9200 -0.0783
+genel_test_300 600 roc_auc              0.9991             0.9837 -0.0154
+kontrollu_test 448      f1              0.9751             0.9266 -0.0484
+kontrollu_test 448     acc              0.9754             0.9219 -0.0536
+kontrollu_test 448 roc_auc              0.9905             0.9828 -0.0078
+
+Grafikler: 01_cevap_uzunlugu.png, 01_kaynak_uzunlugu.png, 01_sinif_dagilimi.png, sekil1_uzunluk.png, sekil2_model_karsilastirma.png, sekil3_karmasiklik_dialogue.png, sekil3_karmasiklik_qa.png, sekil3_karmasiklik_summarization.png, sekil4_ogrenme_M2_dialogue.png, sekil4_ogrenme_M2_qa.png, sekil4_ogrenme_M2_summarization.png, sekil4_ogrenme_M3_dialogue.png, sekil4_ogrenme_M3_qa.png, sekil4_ogrenme_M3_summarization.png, sekil4_ogrenme_M4_qa.png, sekil4_ogrenme_M5_cross_qa+summarization.png, sekil4_ogrenme_M5_dialogue.png, sekil4_ogrenme_M5_mnli_qa.png, sekil4_ogrenme_M5_qa.png, sekil4_ogrenme_M5_summarization.png, sekil4_ogrenme_M6_dialogue.png, sekil4_ogrenme_M6_qa.png, sekil4_ogrenme_M6_summarization.png, sekil5_roc_pr_dialogue.png, sekil5_roc_pr_qa.png, sekil5_roc_pr_summarization.png
+[21:07:34]     TAMAM | 0.3 dk
+[21:07:34] ======================================================================
+[21:07:34] ÖZET
+[21:07:34]   TAMAM             0.2 dk  M4 BERT - QA
+[21:07:34]   TAMAM             0.2 dk  M5-MNLI başlangıçlı DeBERTa - QA
+[21:07:34]   TAMAM             0.3 dk  Sıfır-atış MNLI - 3 görev
+[21:07:34]   TAMAM             0.4 dk  M5 - diyalog (kaydet)
+[21:07:34]   TAMAM             0.2 dk  M6 - diyalog (kaydet)
+[21:07:34]   TAMAM             0.2 dk  M5 - özetleme (kaydet)
+[21:07:34]   TAMAM             0.2 dk  M6 - özetleme (kaydet)
+[21:07:34]   TAMAM             0.4 dk  Türkçe deney
+[21:07:34]   TAMAM             0.2 dk  Görevler arası genelleme
+[21:07:34]   TAMAM             6.1 dk  M2 BiLSTM + M3 bi-encoder - 3 görev
+[21:07:34]   TAMAM            17.3 dk  M5 - QA tohum 43
+[21:07:34]   TAMAM            17.0 dk  M5 - QA tohum 44
+[21:07:34]   TAMAM            23.4 dk  Öğrenme oranı ablasyonu
+[21:07:34]   TAMAM             0.3 dk  Analiz
+[21:07:34] Bitti.
