@@ -90,11 +90,27 @@ F1, test kümesi. *Genel* = tüm test, *kontrollü* = uzunluk-kontrollü test.
 | Görevler arası genelleme (QA + özetleme ile eğitim → diyalog testi) | Kontrollü F1 0,666 (görev içi M5: 0,829) |
 | Türkçe girdi (EN→TR makine çevirisi → TR→EN → M5, QA) | Genel F1 0,998 → 0,926 · kontrollü F1 0,975 → 0,927 |
 
+**Model boyutu ve eğitim süresi** (eğitim: RTX 4070 laptop GPU, süreler `results/egitim_ozeti.csv`'den)
+
+| Model | Parametre | Eğitilen parametre | Eğitim süresi (QA / diyalog / özetleme, dk) |
+|---|---|---|---|
+| M0 Uzunluk eşiği | 1 (eşik) | 1 | saniyeler |
+| M1a/M1b TF-IDF + LR | özellik sayısı kadar ağırlık | tamamı | saniyeler (CPU) |
+| M2 BiLSTM | 4,4 M | 4,4 M (sıfırdan) | 3,8 / 12,5 / 4,9 |
+| M3 SBERT bi-encoder | 22,7 M + 0,4 M | 0,4 M (kodlayıcı dondurulmuş) | 0,2 / 0,2 / 0,5 |
+| M4 BERT-base | 110 M | 110 M | 24,5 / – / – |
+| M5 DeBERTa-v3-base | 184 M | 184 M | 32,6 / 25,7 / 47,2* |
+| M6 DeBERTa-v3-base (yalnız yanıt) | 184 M | 184 M | 12,4 / 38,4 / 10,3* |
+
+\* Özetleme eğitimi 4.000 satırlık alt kümeyle yapıldı. Süreler mikro-batch ayarına göre değiştiği için (8×4, 16×2, 2×16) yalnızca kaba bir karşılaştırma içindir.
+
+DeBERTa-v3-base'in 184 M parametresinin yaklaşık 98 M'si 128 bin kelimelik sözlüğün gömme katmanında, 86 M'si Transformer katmanlarındadır. Tek örnek için tahmin süresi `scripts/10_model_boyutu_hiz.py` ile ölçülür (`results/model_boyutu_hiz.csv`).
+
 **Bulgular**
 
 1. **Kısayol gerçek.** Uzunluk eşiği QA genel testinde 0,950 alırken kontrollü testte 0,727'ye, diyalog ve özetlemede 0,36–0,38'e düşüyor.
 2. **Kaynağı okumak QA'da ve diyalogda fark yaratıyor.** Kontrollü testte M5, M6'dan +8,6 (QA) ve +7,0 (diyalog) puan iyi. McNemar: QA 35'e 1, p = 1,1·10⁻⁹; diyalog 149'a 64, p = 5,5·10⁻⁹.
-3. **Özetlemede kaynağın ölçülebilir bir katkısı yok** (M5 0,959, M6 0,960, p = 1,0). Halüsinasyonlu özetler kaynağa bakmadan da ayırt edilebilecek izler taşıyor. Ayrıca uzun belgeler 512 belirteçte kesiliyor.
+3. **Özetlemede kaynağın ölçülebilir bir katkısı yok** (M5 0,959, M6 0,960, p = 1,0). Bunun sebebi 512 belirteç kesmesi değil: belgenin tamamının modele sığdığı kısa belgelerde (≤250 kelime) de M5 M6'yı geçemiyor (doğruluk 0,958 ve 0,968, p = 0,69). M5 ile M6 test örneklerinin %96,6'sında aynı tahmini veriyor. Yani özetlemede M5 pratikte yalnız yanıta bakan bir model gibi davranıyor; halüsinasyonlu özetler kaynağa bakmadan da ayırt edilebilecek izler taşıyor. Ayrıntı: `results/ozetleme_kesme_analizi.csv` (`scripts/09_ozetleme_kesme_analizi.py`).
 4. **Göreve özel ince ayar şart.** Hazır MNLI modeli eğitilmeden F1 0,64–0,69 alıyor.
 5. **Ana model, kontrollü QA'da uzunluk eşiğinden +24,8 puan iyi** (McNemar 96'ya 2, p = 3,1·10⁻²⁶).
 
@@ -102,7 +118,7 @@ F1, test kümesi. *Genel* = tüm test, *kontrollü* = uzunluk-kontrollü test.
 
 - Halüsinasyonlar tek bir LLM'ye (ChatGPT) üretilmiş ve yapay; gerçek kullanımdaki hatalara birebir benzemeyebilir.
 - Uzunluk-kontrollü kümeler küçük (özellikle özetlemede 137 çift).
-- Uzun özetleme belgeleri 512 belirtece kesiliyor.
+- Uzun özetleme belgeleri 512 belirtece kesiliyor. (kesmenin sonucu değiştirmediği ayrıca gösterildi, bkz. Bulgu 3)
 - Türkçe deney makine çevirisine dayanıyor, insan tarafından doğrulanmış bir Türkçe veri seti değil.
 - Model yanıt düzeyinde karar veriyor; halüsinasyonun yanıtın neresinde olduğunu göstermiyor.
 
