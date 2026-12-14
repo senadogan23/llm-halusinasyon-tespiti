@@ -1,57 +1,36 @@
-# Görev Dağılımı ve Takvim
+# Görev Dağılımı ve Durum
 
-> Görevler rollere göre dağıtılmıştır; ancak tüm ekip üyeleri projenin her aşamasından sorumludur. Her hafta sonunda kısa bir ekip içi değerlendirme toplantısı yapılır.
+> Görevler rollere göre dağıtılmıştır; ancak tüm ekip üyeleri projenin her aşamasından sorumludur ve sunumda her bölüme dair sorulara cevap verebilmelidir.
 
-## Roller
+## Sunumdaki bölümler
 
-Sorumlular ekip toplantısında belirlenecek — isimleri aşağıya yazın.
-
-| Rol | Sorumlu | Kapsam |
+| Kişi | Sunum bölümü | Kapsam |
 |---|---|---|
-| **A – Veri ve Analiz** | ______ | Veri yükleme, ön işleme, soru bazlı bölme, EDA grafikleri, uzunluğu eşitlenmiş test kümesi |
-| **B – Modeller** | ______ | Baseline'lar (uzunluk, TF-IDF, Sentence Transformer), BERT ve DeBERTa fine-tuning, hiperparametre tablosu |
-| **C – Değerlendirme ve Demo** | ______ | Metrikler, confusion matrix, ROC/PR eğrileri, hata analizi, Gradio demo |
-| **Ortak** | Herkes | Literatür (kişi başı en az 4 makale), öneri formu, rapor, sunum |
+| Hüsna Nur Ulu | Problem ve akademik çerçeve | Halüsinasyon nedir, neden önemli, HaluEval, literatür ve bizim farkımız |
+| Sena Doğan | Yöntem ve teknik | Veri hazırlama, kısayol ve uzunluk-kontrollü test, modeller, eğitim ayarları, canlı demo |
+| Sukeyna Söğütçü | Sonuçlar ve analiz | Sonuç tabloları, karmaşıklık matrisleri, McNemar, hata analizi, genelleme ve Türkçe deneyleri, sınırlılıklar |
 
-## Faz 1 — Ara Değerlendirmeye Hazırlık (31 Ekim – 8 Kasım)
+## Tamamlananlar
 
-Öneri formu ve ilerleme değerlendirmesi: **9–13 Kasım haftası** (sınav haftası 16 Kasım).
-
-| # | Görev | Rol | Bitiş | Durum |
-|---|---|---|---|---|
-| 1 | GitHub reposunu kur, herkesi collaborator ekle | Sena | 31 Eki | ⬜ |
-| 2 | `01_veri_inceleme.ipynb` çalıştır, grafikleri `results/` altına kaydet | A | 1 Kas | ⬜ |
-| 3 | Herkes notebook 01'i kendi Colab'ında çalıştırıp anlasın | Herkes | 2 Kas | ⬜ |
-| 4 | Literatür: kişi başı 4 makale oku, `docs/literatur.md`'ye not düş (IEEE formatında) | Herkes | 4 Kas | ⬜ |
-| 5 | Uzunluk baseline + TF-IDF baseline (`02_baselines.ipynb`) | B | 4 Kas | ⬜ |
-| 6 | Uzunluğu eşitlenmiş test kümesinin tasarımı | A | 5 Kas | ⬜ |
-| 7 | Metrik fonksiyonları (`src/metrics.py`), confusion matrix çizimi | C | 5 Kas | ⬜ |
-| 8 | Öneri formu taslağı: Özgün Değer + Amaç/Hedefler | Ortak | 6 Kas | ⬜ |
-| 9 | Öneri formu taslağı: Yöntem + Kaynaklar | Ortak | 7 Kas | ⬜ |
-| 10 | Özet yazımı, son kontrol, ekip içi prova | Ortak | 8 Kas | ⬜ |
-
-## Faz 2 — Ana Modeller (ara sınavlardan sonra)
-
-| # | Görev | Rol |
+| # | Görev | Çıktı |
 |---|---|---|
-| 11 | BERT-base cross-encoder fine-tuning | B |
-| 12 | DeBERTa-v3-base cross-encoder fine-tuning | B |
-| 13 | Sentence Transformer + MLP baseline | B |
-| 14 | Tüm modellerin orijinal ve eşitlenmiş testte karşılaştırılması | C |
-| 15 | Hata analizi: modelin yanıldığı örneklerin incelenmesi | A + C |
+| 1 | Veri hazırlama: HaluEval QA, diyalog, özetleme; kaynak bazlı bölme; uzunluk-kontrollü test kümesi | `scripts/01_veri_hazirla.py`, `results/veri_boyutlari.csv` |
+| 2 | Referans modeller: M0 uzunluk eşiği, M1a/M1b TF-IDF + LR | `scripts/02_baseline.py` |
+| 3 | M2 BiLSTM, M3 SBERT bi-encoder | `scripts/05_bilstm_biencoder.py` |
+| 4 | M4 BERT, M5 DeBERTa-v3 (ana model), M6 yalnız-yanıt ablasyonu, M5-MNLI | `scripts/03_transformer.py` |
+| 5 | Sıfır-atış MNLI, görevler arası genelleme, öğrenme oranı karşılaştırması, 3 tohum (QA) | `scripts/06_*`, `scripts/07_*` |
+| 6 | Türkçe çeviri deneyi | `scripts/08_turkce.py` |
+| 7 | Tablolar, şekiller, McNemar testi, hata analizi örnekleri | `scripts/04_analiz.py`, `results/` |
+| 8 | Özetlemede 512 belirteç kesmesinin etkisi analizi | `scripts/09_ozetleme_kesme_analizi.py` |
+| 9 | Model boyutu ve tahmin hızı | `scripts/10_model_boyutu_hiz.py` |
+| 10 | Gradio demo | `app/demo.py` |
+| 11 | Literatür notları ve literatürle karşılaştırma | `docs/literatur.md` |
 
-## Faz 3 — Demo, Rapor, Sunum
+## Kalanlar
 
-| # | Görev | Rol |
+| # | Görev | Durum |
 |---|---|---|
-| 16 | Gradio demo (cümle bazlı skor gösterimi) | C |
-| 17 | Proje raporu (mazeret haftası) | Ortak |
-| 18 | Sunum hazırlığı ve prova | Ortak |
-
-## Çalışma Kuralları
-
-- Her iş ayrı bir commit; mesajlar Türkçe ve açık: `EDA: cevap uzunluğu histogramı eklendi`
-- Notebook'lar numaralı: `01_`, `02_` … — sırayla çalışır
-- `random_state=42` her yerde aynı (tekrarlanabilirlik)
-- **Test kümesine** model seçerken bakılmaz, sadece en sonda bakılır
-- Commit edilen her kod ekip tarafından çalıştırılıp test edilir
+| 1 | Hata analizi: 100 hatalı tahminin elle kategorize edilmesi (Excel) ve özet tablonun README'ye eklenmesi | Devam ediyor |
+| 2 | Diyalog ve özetleme için M5'in 2 ek tohumla (43, 44) tekrarı | Planlandı |
+| 3 | Demo için yedek ekran kaydı | Planlandı |
+| 4 | Slaytlar, provalar | Devam ediyor (sunum 22 Aralık) |
