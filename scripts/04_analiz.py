@@ -267,14 +267,16 @@ if {"M5", "M5_cross"} <= set(all_res.model):
         print("\n=== G5 Görevler arası genelleme (diyalog, eğitimde görülmedi) ===")
         print(gt.to_string())
 
-# 8b. Tekrarlanabilirlik: M5 QA, farklı tohumlar
-seeds = all_res[all_res.model.str.match(r"^M5(@s\d+)?$") & all_res["eval"].str.startswith("qa_")]
-if seeds.model.nunique() > 1:
-    st = seeds.groupby("eval")[["acc", "precision", "recall", "f1", "roc_auc", "pr_auc"]].agg(["mean", "std"]).round(4)
-    st.to_csv(config.RESULTS / "tablo_tohum.csv")
-    print(f"\n=== M5 QA - {seeds.model.nunique()} tohum: ortalama ± std ===")
-    print(st.to_string())
-    print("Not: tohum 42 mikro batch 16x2, diğerleri 8x4 ile eğitildi (etkin batch hepsinde 32).")
+# 8b. Tekrarlanabilirlik: M5, her görev için farklı tohumlar
+for task in ["qa", "dialogue", "summarization"]:
+    seeds = all_res[all_res.model.str.match(r"^M5(@s\d+)?$") & all_res["eval"].str.startswith(task + "_")]
+    if seeds.model.nunique() > 1:
+        st = seeds.groupby("eval")[["acc", "precision", "recall", "f1", "roc_auc", "pr_auc"]].agg(["mean", "std"]).round(4)
+        fname = "tablo_tohum.csv" if task == "qa" else f"tablo_tohum_{task}.csv"
+        st.to_csv(config.RESULTS / fname)
+        print(f"\n=== M5 {task} - {seeds.model.nunique()} tohum: ortalama ± std ===")
+        print(st.to_string())
+print("Not: tohum 42 mikro batch 16x2, diğerleri 8x4 ile eğitildi (etkin batch hepsinde 32).")
 
 # 8c. Öğrenme oranı ablasyonu (yalnız doğrulama F1)
 if f_egitim.exists():
