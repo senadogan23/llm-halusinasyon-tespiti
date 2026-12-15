@@ -19,3 +19,7 @@ M5@s44_qa,M5@s44,microsoft/deberta-v3-base,qa,False,44,2e-05,256.0,8x4,13986,300
 abl_lr1e-05_qa,abl_lr1e-05,microsoft/deberta-v3-base,qa,False,42,1e-05,256.0,8x4,6000,3002,4.0,4.0,0.9922948073701843,8.4,5.14
 abl_lr2e-05_qa,abl_lr2e-05,microsoft/deberta-v3-base,qa,False,42,2e-05,256.0,8x4,6000,3002,4.0,4.0,0.9943124790899966,8.5,5.14
 abl_lr3e-05_qa,abl_lr3e-05,microsoft/deberta-v3-base,qa,False,42,3e-05,256.0,8x4,6000,3002,3.0,2.0,0.9922844682992285,6.3,5.14
+M5@s43_dialogue,M5@s43,microsoft/deberta-v3-base,dialogue,False,43,2e-05,256.0,8x4,14002,2980,3.0,2.0,0.9040055248618785,38.7,5.11
+M5@s43_summarization,M5@s43,microsoft/deberta-v3-base,summarization,False,43,2e-05,512.0,2x16,3999,1000,3.0,2.0,0.964824120603015,32.6,4.36
+M5@s44_summarization,M5@s44,microsoft/deberta-v3-base,summarization,False,44,2e-05,512.0,2x16,4000,1000,4.0,3.0,0.974,18.7,4.36
+M5@s44_dialogue,M5@s44,microsoft/deberta-v3-base,dialogue,False,44,2e-05,256.0,8x4,14002,2980,4.0,4.0,0.9008130081300812,44.6,5.15

@@ -1,0 +1,5 @@
+,acc,acc,precision,precision,recall,recall,f1,f1,roc_auc,roc_auc,pr_auc,pr_auc
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+eval,,,,,,,,,,,,
+summarization_ctrl,0.9586,0.0092,0.9702,0.0068,0.9465,0.0223,0.958,0.0098,0.9926,0.0032,0.9923,0.004
+summarization_test,0.9693,0.004,0.971,0.0005,0.9676,0.0088,0.9693,0.0042,0.993,0.0006,0.992,0.0012

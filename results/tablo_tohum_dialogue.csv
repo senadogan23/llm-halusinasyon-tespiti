@@ -1,0 +1,5 @@
+,acc,acc,precision,precision,recall,recall,f1,f1,roc_auc,roc_auc,pr_auc,pr_auc
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+eval,,,,,,,,,,,,
+dialogue_ctrl,0.8456,0.0066,0.8749,0.0393,0.8099,0.0477,0.8397,0.0096,0.9287,0.0033,0.9371,0.0038
+dialogue_test,0.8984,0.006,0.9082,0.0328,0.8882,0.0327,0.8973,0.005,0.9661,0.0015,0.9692,0.0027
