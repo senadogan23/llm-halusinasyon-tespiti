@@ -1,0 +1,7 @@
+﻿model,parametre_milyon,disk_mb,girdi_belirtec,cihaz,ornek_basina_ms
+M5_dialogue,184.4,712,73,cuda,28.1
+M5_qa,184.4,712,73,cuda,23.4
+M5_summarization,184.4,712,73,cuda,28.1
+M6_dialogue,184.4,712,9,cuda,27.2
+M6_qa,184.4,712,9,cuda,25.2
+M6_summarization,184.4,712,9,cuda,23.8

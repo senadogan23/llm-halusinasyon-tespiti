@@ -434,8 +434,12 @@ def build_ui():
                     out_hl = gr.HighlightedText(label="Cümle bazlı skor (sezgisel, ayrıca doğrulanmamış)",
                                                 color_map={"Yüksek risk": "#fb7185", "Orta": "#fbbf24", "Düşük": "#34d399"},
                                                 show_legend=True)
-            gr.Examples([e + [False] for e in EXAMPLES], inputs=[q, k, a, tr_cb], label="Hazır örnekler (İngilizce) — tıklayın, sonra Kontrol et")
-            gr.Examples(EXAMPLES_TR_INPUT, inputs=[q, k, a, tr_cb], label="🇹🇷 Türkçe girdi örnekleri — çeviri ile")
+            gr.Examples([e + [False] for e in EXAMPLES], inputs=[q, k, a, tr_cb],
+                        example_labels=[f"{i}. {e[2]}" for i, e in enumerate(EXAMPLES, 1)],
+                        label="Hazır örnekler (İngilizce) — tıklayın, sonra Kontrol et")
+            gr.Examples(EXAMPLES_TR_INPUT, inputs=[q, k, a, tr_cb],
+                        example_labels=[f"{i}. {e[2]}" for i, e in enumerate(EXAMPLES_TR_INPUT, 1)],
+                        label="🇹🇷 Türkçe girdi örnekleri — çeviri ile (Türkçe kutusu otomatik işaretlenir)")
             gr.HTML(examples_tr_html())
             btn.click(detect, [model_dd, q, k, a, tr_cb], [out_card, out_hl])
 
@@ -489,4 +493,6 @@ def build_ui():
 
 
 if __name__ == "__main__":
-    build_ui().launch(server_name="127.0.0.1", server_port=7860, inbrowser=True, theme=THEME, css=CSS)
+    # notranslate: tarayıcının otomatik çevirisi arayüzdeki metinleri ve örnek tablolarını değiştirmesin
+    build_ui().launch(server_name="127.0.0.1", server_port=7860, inbrowser=True, theme=THEME, css=CSS,
+                      head='<meta name="google" content="notranslate">')

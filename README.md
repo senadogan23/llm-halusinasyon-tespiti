@@ -86,6 +86,8 @@ F1, test kümesi. *Genel* = tüm test, *kontrollü* = uzunluk-kontrollü test.
 | Deney | Sonuç |
 |---|---|
 | 3 tohum (42, 43, 44), M5 QA | Genel F1 0,996 ± 0,0004 · kontrollü F1 0,980 ± 0,005 |
+| 3 tohum (42, 43, 44), M5 diyalog | Genel F1 0,897 ± 0,005 · kontrollü F1 0,840 ± 0,010 |
+| 3 tohum (42, 43, 44), M5 özetleme | Genel F1 0,969 ± 0,004 · kontrollü F1 0,958 ± 0,010 |
 | Öğrenme oranı (QA, 6.000 satır, doğrulama F1) | 1e-5: 0,9923 · **2e-5: 0,9943** · 3e-5: 0,9923 |
 | Görevler arası genelleme (QA + özetleme ile eğitim → diyalog testi) | Kontrollü F1 0,666 (görev içi M5: 0,829) |
 | Türkçe girdi (EN→TR makine çevirisi → TR→EN → M5, QA) | Genel F1 0,998 → 0,926 · kontrollü F1 0,975 → 0,927 |
@@ -141,6 +143,8 @@ DeBERTa-v3-base'in 184 M parametresinin yaklaşık 98 M'si 128 bin kelimelik sö
 │   ├── 06_sifir_atis.py
 │   ├── 07_genelleme_ablasyon.py
 │   ├── 08_turkce.py
+│   ├── 09_ozetleme_kesme_analizi.py   # özetlemede 512 belirteç kesmesinin etkisi
+│   ├── 10_model_boyutu_hiz.py         # parametre sayısı ve tahmin süresi
 │   └── 99_tum_deneyler.py         # kalan deneyleri sırayla çalıştırır
 ├── app/demo.py            # Gradio demo
 ├── results/               # tablolar, tahminler, eğitim günlükleri, şekiller

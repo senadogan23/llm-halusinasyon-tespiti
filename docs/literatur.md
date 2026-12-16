@@ -49,7 +49,7 @@
 - S. Goswami and S. Kurra, "HALT-RAG: A task-adaptable framework for hallucination detection with calibrated NLI ensembles and abstention," arXiv:2509.07475, 2025. https://arxiv.org/abs/2509.07475
 - K. Faujdar and S. Kadvani, "How far can you get without a GPU? A systematic benchmark of lightweight hallucination detection across question answering, dialogue, and summarisation," arXiv:2606.29809, 2026. https://arxiv.org/abs/2606.29809
 
-> Not: Son ikisi hakemli bir dergi/konferansta yayımlanmamış arXiv ön baskıları. Sunumda bunu belirtin ya da sadece HaluEval satırını kullanın.
+> Not: HALT-RAG bir arXiv ön baskısıdır. Faujdar ve Kadvani, GroundLM 2026 çalıştayı bildirilerinde de yer alıyor. Sunumda ana karşılaştırma olarak HaluEval satırını kullanın.
 
 ## 3. Hocanın sorabileceği literatür soruları
 

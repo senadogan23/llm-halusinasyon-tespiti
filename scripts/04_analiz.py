@@ -276,7 +276,8 @@ for task in ["qa", "dialogue", "summarization"]:
         st.to_csv(config.RESULTS / fname)
         print(f"\n=== M5 {task} - {seeds.model.nunique()} tohum: ortalama ± std ===")
         print(st.to_string())
-print("Not: tohum 42 mikro batch 16x2, diğerleri 8x4 ile eğitildi (etkin batch hepsinde 32).")
+print("Not: etkin batch tüm tohumlarda 32. Yalnız QA tohum 42 mikro batch 16x2, QA 43/44 8x4 ile eğitildi; diyalog 8x4, özetleme 2x16.\n"
+      "     Özetlemede tohum, 4.000 satırlık eğitim alt kümesinin seçimini de değiştirir.")
 
 # 8c. Öğrenme oranı ablasyonu (yalnız doğrulama F1)
 if f_egitim.exists():

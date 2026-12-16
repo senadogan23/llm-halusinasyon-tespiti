@@ -18,7 +18,7 @@
 | 2 | Referans modeller: M0 uzunluk eşiği, M1a/M1b TF-IDF + LR | `scripts/02_baseline.py` |
 | 3 | M2 BiLSTM, M3 SBERT bi-encoder | `scripts/05_bilstm_biencoder.py` |
 | 4 | M4 BERT, M5 DeBERTa-v3 (ana model), M6 yalnız-yanıt ablasyonu, M5-MNLI | `scripts/03_transformer.py` |
-| 5 | Sıfır-atış MNLI, görevler arası genelleme, öğrenme oranı karşılaştırması, 3 tohum (QA) | `scripts/06_*`, `scripts/07_*` |
+| 5 | Sıfır-atış MNLI, görevler arası genelleme, öğrenme oranı karşılaştırması, 3 tohum (QA, diyalog, özetleme) | `scripts/06_*`, `scripts/07_*` |
 | 6 | Türkçe çeviri deneyi | `scripts/08_turkce.py` |
 | 7 | Tablolar, şekiller, McNemar testi, hata analizi örnekleri | `scripts/04_analiz.py`, `results/` |
 | 8 | Özetlemede 512 belirteç kesmesinin etkisi analizi | `scripts/09_ozetleme_kesme_analizi.py` |
@@ -31,6 +31,6 @@
 | # | Görev | Durum |
 |---|---|---|
 | 1 | Hata analizi: 100 hatalı tahminin elle kategorize edilmesi (Excel) ve özet tablonun README'ye eklenmesi | Devam ediyor |
-| 2 | Diyalog ve özetleme için M5'in 2 ek tohumla (43, 44) tekrarı | Planlandı |
+| 2 | Model boyutu ve hız ölçümünün çalıştırılması (`results/model_boyutu_hiz.csv`) | Planlandı |
 | 3 | Demo için yedek ekran kaydı | Planlandı |
 | 4 | Slaytlar, provalar | Devam ediyor (sunum 22 Aralık) |

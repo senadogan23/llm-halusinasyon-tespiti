@@ -33,6 +33,12 @@ STEPS = [
     ("M5 - QA tohum 43",                       ["scripts/03_transformer.py", "M5", "qa", "--seed", "43"]),
     ("M5 - QA tohum 44",                       ["scripts/03_transformer.py", "M5", "qa", "--seed", "44"]),
     ("Öğrenme oranı ablasyonu",                ["scripts/07_genelleme_ablasyon.py", "ablasyon"]),
+    ("M5 - diyalog tohum 43",                  ["scripts/03_transformer.py", "M5", "dialogue", "--seed", "43"]),
+    ("M5 - diyalog tohum 44",                  ["scripts/03_transformer.py", "M5", "dialogue", "--seed", "44"]),
+    ("M5 - özetleme tohum 43",                 ["scripts/03_transformer.py", "M5", "summarization", "--seed", "43"]),
+    ("M5 - özetleme tohum 44",                 ["scripts/03_transformer.py", "M5", "summarization", "--seed", "44"]),
+    ("Özetleme kesme analizi",                 ["scripts/09_ozetleme_kesme_analizi.py"]),
+    ("Model boyutu ve hız",                    ["scripts/10_model_boyutu_hiz.py"]),
     ("Analiz",                                 ["scripts/04_analiz.py"]),
 ]
 
