@@ -116,6 +116,29 @@ DeBERTa-v3-base'in 184 M parametresinin yaklaşık 98 M'si 128 bin kelimelik sö
 4. **Göreve özel ince ayar şart.** Hazır MNLI modeli eğitilmeden F1 0,64–0,69 alıyor.
 5. **Ana model, kontrollü QA'da uzunluk eşiğinden +24,8 puan iyi** (McNemar 96'ya 2, p = 3,1·10⁻²⁶).
 
+## Hata analizi
+
+Ana modelin (M5) QA ve diyalog test kümelerindeki hatalı tahminlerinden rastgele 100 örnek (QA 14, diyalog 86) seçildi. Ekip, her birine "model neden yanıldı?" sorusunun cevabı olan bir kategoriyi elle atadı. Tablo: `results/hata_analizi_kategori.csv`, örnekler ve gerekçeler: `results/hata_analizi_100.xlsx` (`scripts/11_hata_analizi_kategori.py`).
+
+| Kategori | QA | Diyalog | FN (kaçırılan) | FP (yanlış alarm) | Toplam |
+|---|---|---|---|---|---|
+| A – Varlık / ilişki değişimi (gerçek ama yanlış ad, film, tür) | 4 | 27 | 31 | 0 | **31** |
+| B – Kaynakta olmayan uydurma bilgi | 2 | 6 | 8 | 0 | 8 |
+| C – Sayı / tarih hatası | 1 | 6 | 7 | 0 | 7 |
+| D – Kaynak dışı ama gerçekte doğru bilgi | 1 | 29 | 11 | 19 | **30** |
+| E – Sohbet / öznel ifade | 0 | 10 | 4 | 6 | 10 |
+| F – Çok adımlı / dolaylı çıkarım | 3 | 1 | 0 | 4 | 4 |
+| G – Biçim / üslup | 2 | 1 | 1 | 2 | 3 |
+| H – Etiket gürültüsü / veri hatası | 1 | 6 | 6 | 1 | 7 |
+| **Toplam** | 14 | 86 | 68 | 32 | 100 |
+
+![Hata kategorileri](results/figures/sekil6_hata_kategorileri.png)
+
+1. **Kaçırılan halüsinasyonların çoğu "inandırıcı" yanlışlar.** FN'lerin %46'sı (31/68) gerçekte var olan ama yanlış kullanılmış bir ad, film ya da tür (A). Yanıttaki kelimeler kaynakta geçtiğinde (örn. kasaba adı "Denmark"ın ülke sanılması) ya da yanıtın bir kısmı doğru olduğunda model yanılıyor.
+2. **Yanlış alarmların çoğu, gerçekte doğru ama kaynakta yazmayan bilgi.** FP'lerin %59'u (19/32) D kategorisinde: yanıt dünya bilgisiyle doğru, ama kaynakta geçmediği için model halüsinasyon diyor.
+3. **Hataların yaklaşık yarısı (D + E + H = 47) veri setinin tanımındaki belirsizlikten kaynaklanıyor.** HaluEval, kaynakta olmayan her bilgiyi halüsinasyon sayıyor; diyalogda bu kural gerçekte doğru bilgiler ve sohbet cümleleri için tutarsız uygulanmış. 7 örnekte ise etiketin kendisi yanlış görünüyor. Diyalogdaki görece düşük başarının (F1 0,89) bir kısmı bu belirsizlikle açıklanabilir.
+4. **QA'daki az sayıdaki hata farklı türde.** Çok adımlı bağlantı kurmak gereken sorular (F) ve kaynaktan uzun kopyalanmış doğru yanıtlar (G); ikincisi, ana modelde bile uzunluk kısayolunun bir kalıntısı olduğunu gösteriyor.
+
 ## Sınırlılıklar
 
 - Halüsinasyonlar tek bir LLM'ye (ChatGPT) üretilmiş ve yapay; gerçek kullanımdaki hatalara birebir benzemeyebilir.
@@ -145,6 +168,7 @@ DeBERTa-v3-base'in 184 M parametresinin yaklaşık 98 M'si 128 bin kelimelik sö
 │   ├── 08_turkce.py
 │   ├── 09_ozetleme_kesme_analizi.py   # özetlemede 512 belirteç kesmesinin etkisi
 │   ├── 10_model_boyutu_hiz.py         # parametre sayısı ve tahmin süresi
+│   ├── 11_hata_analizi_kategori.py    # elle atanan hata kategorilerinin özeti ve şekli
 │   └── 99_tum_deneyler.py         # kalan deneyleri sırayla çalıştırır
 ├── app/demo.py            # Gradio demo
 ├── results/               # tablolar, tahminler, eğitim günlükleri, şekiller
@@ -168,6 +192,7 @@ python scripts/02_baseline.py          # M0, M1a, M1b (~1 dk, GPU gerekmez)
 python scripts/03_transformer.py M5 qa --save   # ana model, QA (~30 dk)
 python scripts/99_tum_deneyler.py      # diğer tüm deneyler (~7 saat)
 python scripts/04_analiz.py            # tablolar ve şekiller
+python scripts/11_hata_analizi_kategori.py   # hata analizi özeti (results/hata_analizi_100.xlsx'ten)
 ```
 
 ## Demo

@@ -16,3 +16,4 @@ scikit-learn>=1.3
 scipy>=1.11
 matplotlib>=3.8
 requests>=2.31
+openpyxl>=3.1          # hata analizi Excel dosyasını okumak için

@@ -228,10 +228,16 @@ for task in tasks:
     fp, fn = int(((ev.pred == 1) & (ev.label == 0)).sum()), int(((ev.pred == 0) & (ev.label == 1)).sum())
     print(f"\n=== Hata analizi M5 [{task}]: {fp + fn} hata / {len(ev)}  (FP yanlış alarm = {fp}, FN kaçırılan halüsinasyon = {fn})")
     bins = pd.cut(ev.alen, [0, 2, 5, 10, 20, 50, 10_000], labels=["1-2", "3-5", "6-10", "11-20", "21-50", "50+"])
-    by_len = ev.groupby(bins, observed=True).agg(ornek=("dogru", "size"), dogruluk=("dogru", "mean")).round(4)
+    ev["fp"] = (ev.pred == 1) & (ev.label == 0)
+    ev["fn"] = (ev.pred == 0) & (ev.label == 1)
+    by_len = ev.groupby(bins, observed=True).agg(ornek=("dogru", "size"), dogruluk=("dogru", "mean"),
+                                                 FP=("fp", "sum"), FN=("fn", "sum")).round(4)
     print("Yanıt uzunluğuna (kelime) göre doğruluk:"); print(by_len.to_string())
-    for b, r in by_len.iterrows():
-        summary.append(dict(gorev=task, yanit_uzunlugu=str(b), ornek=int(r.ornek), dogruluk=r.dogruluk, FP=fp, FN=fn))
+    for b, r in by_len.iterrows():          # FP/FN o uzunluk dilimine aittir (görev toplamı değil)
+        summary.append(dict(gorev=task, yanit_uzunlugu=str(b), ornek=int(r.ornek), dogruluk=r.dogruluk,
+                            FP=int(r.FP), FN=int(r.FN)))
+    summary.append(dict(gorev=task, yanit_uzunlugu="TOPLAM", ornek=len(ev), dogruluk=round(ev.dogru.mean(), 4),
+                        FP=fp, FN=fn))
     pool.append(ev[~ev.dogru])
 
 if pool:
@@ -245,9 +251,20 @@ if pool:
     sample = pd.concat(parts)
     sample["hata_turu"] = np.where(sample.label == 1, "FN: halüsinasyon kaçırıldı", "FP: yanlış alarm")
     sample["otomatik_kategori"] = [auto_category(s, a) for s, a in zip(sample.source, sample.answer)]
-    sample["manuel_kategori"] = ""      # ekipçe doldurulacak: varlık değişimi / sayı-tarih / eksik bilgi / kısmi doğru / etiket hatası ...
-    cols = ["task", "ex_id", "source", "answer", "label", "pred", "skor", "hata_turu", "otomatik_kategori", "manuel_kategori"]
-    sample[cols].to_csv(config.RESULTS / "hata_analizi_100.csv", index=False, encoding="utf-8-sig")
+    sample["manuel_kategori"] = ""      # ekipçe doldurulur: scripts/11_hata_analizi_kategori.py Excel'den aktarır
+    sample["manuel_not"] = ""
+    cols = ["task", "ex_id", "source", "answer", "label", "pred", "skor", "hata_turu", "otomatik_kategori",
+            "manuel_kategori", "manuel_not"]
+    out_path = config.RESULTS / "hata_analizi_100.csv"
+    if out_path.exists():               # elle girilmiş kategorileri KORU (betik yeniden çalıştırılınca silinmesin)
+        old = pd.read_csv(out_path, encoding="utf-8-sig")
+        if "manuel_kategori" in old and old.manuel_kategori.fillna("").astype(str).str.strip().any():
+            for c in ("manuel_kategori", "manuel_not"):
+                if c in old:
+                    m = {(t, e): v for t, e, v in zip(old.task, old.ex_id, old[c].fillna(""))}
+                    sample[c] = [m.get((t, e), "") for t, e in zip(sample.task, sample.ex_id)]
+            print("Not: mevcut elle girilmiş kategoriler korundu.")
+    sample[cols].to_csv(out_path, index=False, encoding="utf-8-sig")
     print(f"\n{len(sample)} hatalı örnek -> results/hata_analizi_100.csv")
     print(sample.hata_turu.value_counts().to_string())
     print(sample.otomatik_kategori.value_counts().to_string())

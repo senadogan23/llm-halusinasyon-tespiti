@@ -22,15 +22,14 @@
 | 6 | Türkçe çeviri deneyi | `scripts/08_turkce.py` |
 | 7 | Tablolar, şekiller, McNemar testi, hata analizi örnekleri | `scripts/04_analiz.py`, `results/` |
 | 8 | Özetlemede 512 belirteç kesmesinin etkisi analizi | `scripts/09_ozetleme_kesme_analizi.py` |
-| 9 | Model boyutu ve tahmin hızı | `scripts/10_model_boyutu_hiz.py` |
+| 9 | Model boyutu ve tahmin hızı | `scripts/10_model_boyutu_hiz.py`, `results/model_boyutu_hiz.csv` |
 | 10 | Gradio demo | `app/demo.py` |
 | 11 | Literatür notları ve literatürle karşılaştırma | `docs/literatur.md` |
+| 12 | Hata analizi: 100 hatalı tahminin elle kategorize edilmesi, özet tablo ve şekil | `results/hata_analizi_100.xlsx`, `scripts/11_hata_analizi_kategori.py`, README > Hata analizi |
 
 ## Kalanlar
 
 | # | Görev | Durum |
 |---|---|---|
-| 1 | Hata analizi: 100 hatalı tahminin elle kategorize edilmesi (Excel) ve özet tablonun README'ye eklenmesi | Devam ediyor |
-| 2 | Model boyutu ve hız ölçümünün çalıştırılması (`results/model_boyutu_hiz.csv`) | Planlandı |
-| 3 | Demo için yedek ekran kaydı | Planlandı |
-| 4 | Slaytlar, provalar | Devam ediyor (sunum 22 Aralık) |
+| 1 | Demo görünümünün iyileştirilmesi ve yedek ekran kaydı | Planlandı |
+| 2 | Slaytlar, provalar | Devam ediyor (sunum 22 Aralık) |
