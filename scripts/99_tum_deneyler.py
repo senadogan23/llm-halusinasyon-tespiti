@@ -40,6 +40,7 @@ STEPS = [
     ("Özetleme kesme analizi",                 ["scripts/09_ozetleme_kesme_analizi.py"]),
     ("Model boyutu ve hız",                    ["scripts/10_model_boyutu_hiz.py"]),
     ("Analiz",                                 ["scripts/04_analiz.py"]),
+    ("Kontrollü küme eşik analizi",            ["scripts/12_kontrollu_esik_analizi.py"]),
 ]
 
 

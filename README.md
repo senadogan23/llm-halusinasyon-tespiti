@@ -28,7 +28,7 @@ HaluEval'de halüsinasyonlu yanıtlar doğru yanıtlardan belirgin şekilde **da
 Bunu ayırt etmek için:
 
 1. Kaynağı **hiç görmeyen** modelleri bilerek deneye kattık (M0, M1a, M6).
-2. Doğru ve halüsinasyonlu yanıtın uzunluk farkının en fazla 3 kelime olduğu bir **uzunluk-kontrollü test kümesi** kurduk.
+2. Doğru ve halüsinasyonlu yanıtın uzunluk farkının en fazla 3 kelime olduğu bir **uzunluk-kontrollü test kümesi** kurduk. Eşik (`CTRL_MAX_DIFF = 3`, `src/config.py`) iki ihtiyacı dengeliyor: daha sıkı bir eşik kümeyi çok küçültüyor, daha gevşek bir eşik uzunluk ipucunu geri getiriyor. Farklı eşiklerde kalan çift sayısı ve uzunluk kuralının (M0) başarısı `results/kontrollu_esik_analizi.csv` dosyasında (`scripts/12_kontrollu_esik_analizi.py`).
 3. Model farklarını **McNemar testi** ile istatistiksel olarak sınadık.
 
 ## Veri
@@ -118,7 +118,7 @@ DeBERTa-v3-base'in 184 M parametresinin yaklaşık 98 M'si 128 bin kelimelik sö
 
 ## Hata analizi
 
-Ana modelin (M5) QA ve diyalog test kümelerindeki hatalı tahminlerinden rastgele 100 örnek (QA 14, diyalog 86) seçildi. Ekip, her birine "model neden yanıldı?" sorusunun cevabı olan bir kategoriyi elle atadı. Tablo: `results/hata_analizi_kategori.csv`, örnekler ve gerekçeler: `results/hata_analizi_100.xlsx` (`scripts/11_hata_analizi_kategori.py`).
+Ana modelin (M5) test kümesindeki hatalarından 100 örnek alındı: QA'daki 14 hatanın **tamamı** ve diyalogdaki 310 hatadan **rastgele 86** tane (tohum 42). Özetleme hataları (90) bu örnekleme dahil değil; örnekleme önce QA'yı, sonra 100'e tamamlamak için diyaloğu kullanıyor (`scripts/04_analiz.py`). Ekip, her birine "model neden yanıldı?" sorusunun cevabı olan bir kategoriyi elle atadı. Tablo: `results/hata_analizi_kategori.csv`, örnekler ve gerekçeler: `results/hata_analizi_100.xlsx` (`scripts/11_hata_analizi_kategori.py`).
 
 | Kategori | QA | Diyalog | FN (kaçırılan) | FP (yanlış alarm) | Toplam |
 |---|---|---|---|---|---|
@@ -146,6 +146,8 @@ Ana modelin (M5) QA ve diyalog test kümelerindeki hatalı tahminlerinden rastge
 - Uzun özetleme belgeleri 512 belirtece kesiliyor. (kesmenin sonucu değiştirmediği ayrıca gösterildi, bkz. Bulgu 3)
 - Türkçe deney makine çevirisine dayanıyor, insan tarafından doğrulanmış bir Türkçe veri seti değil.
 - Model yanıt düzeyinde karar veriyor; halüsinasyonun yanıtın neresinde olduğunu göstermiyor.
+- M4 (BERT) ve M5-MNLI yalnızca QA'da eğitildi (hesaplama süresi); diyalog ve özetlemede karşılaştırma M5 ve M6 üzerinden.
+- Biçim kısayolunun kalıntısı: veri setindeki doğru QA yanıtları neredeyse hep kısa olduğundan, elle yazılmış "doğru ama uzun cümle" biçimindeki yanıtlarda M5 de yanılabiliyor (hata analizinde G kategorisi). Bu yüzden demodaki hazır örneklerin hepsi veri setinden birebir alındı.
 
 ## Klasör yapısı
 
@@ -169,8 +171,10 @@ Ana modelin (M5) QA ve diyalog test kümelerindeki hatalı tahminlerinden rastge
 │   ├── 09_ozetleme_kesme_analizi.py   # özetlemede 512 belirteç kesmesinin etkisi
 │   ├── 10_model_boyutu_hiz.py         # parametre sayısı ve tahmin süresi
 │   ├── 11_hata_analizi_kategori.py    # elle atanan hata kategorilerinin özeti ve şekli
+│   ├── 12_kontrollu_esik_analizi.py   # kontrollü kümede 3 kelime eşiğinin gerekçesi
 │   └── 99_tum_deneyler.py         # kalan deneyleri sırayla çalıştırır
-├── app/demo.py            # Gradio demo
+├── app_yeni/             # sunum demosu (M5 ve M6 yan yana, test kümesi, belirteçleme)
+├── app/demo.py            # ilk geliştirme demosu
 ├── results/               # tablolar, tahminler, eğitim günlükleri, şekiller
 ├── notebooks/             # ilk veri inceleme defteri
 ├── docs/                  # literatür notları
@@ -193,15 +197,29 @@ python scripts/03_transformer.py M5 qa --save   # ana model, QA (~30 dk)
 python scripts/99_tum_deneyler.py      # diğer tüm deneyler (~7 saat)
 python scripts/04_analiz.py            # tablolar ve şekiller
 python scripts/11_hata_analizi_kategori.py   # hata analizi özeti (results/hata_analizi_100.xlsx'ten)
+python scripts/12_kontrollu_esik_analizi.py  # kontrollü küme eşik analizi (GPU gerekmez)
 ```
 
 ## Demo
 
+Sunumda kullanılan demo `app_yeni/` klasöründe:
+
 ```bash
-python app/demo.py
+python app_yeni/ceviri_indir.py   # yalnızca bir kez, Türkçe girdi için çeviri modelini indirir
+python app_yeni/demo.py
 ```
 
-Tarayıcıda `http://127.0.0.1:7860` açılır. Türkçe arayüzde kaynak ve yanıt girilir; model halüsinasyon olasılığını, karar kartını ve kaynakla örtüşmeyen cümleleri gösterir. Ana model ile yalnız-yanıt modeli aynı örnek üzerinde karşılaştırılabilir. Türkçe girdi seçeneği metni önce İngilizceye çevirir (deneysel). Demo, `models/` klasöründe kayıtlı modellere ihtiyaç duyar.
+Tarayıcıda `http://127.0.0.1:7861` açılır. Üç sekme var:
+
+| Sekme | İçerik |
+|---|---|
+| Canlı demo | Görev seçimi, veri setinden alınmış hazır örnekler ve doğru etiketleri, M5 (kaynak + yanıt) ve M6 (yalnız yanıt) kararı yan yana, Türkçe girdi |
+| Test kümesi | Eğitimde görülmemiş gerçek test örnekleri; filtreler: rastgele, yalnız halüsinasyonlar, M5 doğru–M6 yanlış, M5 yanlış |
+| Belirteçleme | Modelin girdiyi nasıl gördüğü: `[CLS] kaynak [SEP] yanıt [SEP]` ve sınırı aşan kaynağın kesilmesi |
+
+Örnek: test kümesindeki kontrollü çift #4416'da (Camus'nün Nobel yılı) iki yanıt da tek kelime: "1957" (doğru) ve "1963" (halüsinasyon). M5 kaynağı okuyarak ikisini ayırıyor (%0,1 ve %100), kaynağı görmeyen M6 ikisine de yaklaşık %0,5 veriyor.
+
+Demo `models/` klasöründe kayıtlı M5 ve M6 modellerine (üç görev, 6 model) ihtiyaç duyar; M1–M4 model dosyası olarak kaydedilmedi. İlk geliştirme demosu `app/demo.py` (port 7860) da repoda duruyor. Ayrıntı: [`app_yeni/README.md`](app_yeni/README.md).
 
 ## Kaynaklar
 
